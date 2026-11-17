@@ -8,6 +8,30 @@ format:
     reveal-options:
       slideNumber: true
     html-math-method: mathjax
+    include-in-header:
+      text: |
+        <style>
+        .reveal .ws   { height: 2.5em; }
+        .reveal .ws-l { height: 5em; }
+        /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+        .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+          color: #1a3a8a; outline: none; }
+        .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws-l.ed { min-height: 5em; }
+        .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+        .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+        .reveal table.fillin th, .reveal table.fillin td {
+          border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+          padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+        .reveal table.fillin .lab { width: auto; font-weight: bold; }
+        .reveal table.fillin.narrow th, .reveal table.fillin.narrow td { width: 2.4em; padding: 0.2em 0.2em; }
+        .reveal table.fillin.narrow .lab { width: auto; }
+        .reveal .smaller p { margin: 12px 0; }
+        .reveal table.fillin.narrow th, .reveal table.fillin.narrow td { height: 1.4em !important;
+          padding: 0.05em 0.2em !important; }
+        .reveal table.fillin.inl { display: inline-table; vertical-align: middle; margin: 0 0 0 0.4em; }
+        .reveal table.fillin.inl td { height: 1.8em !important; padding: 0.05em 0.4em !important; }
+        </style>
 title-slide-attributes:
   data-background-color: "#EA6820"
 from: markdown+emoji
@@ -21,68 +45,206 @@ library(mosaic)
 library(Lock5Data)
 ```
 
-## Outline
+## Did the Stats Course Help? {.smaller}
 
--   Paired data\
--   Analyzing paired data\
--   Inference for paired data
--   Conditions
+Ten students took a stats-concepts test **before** and **after** an intro stats course.
 
+![](figs/sec6p5_caos_groups.png){fig-align="center" height="270"}
 
-## Context: Inference about the Difference in Means for Paired Data
+::: {.fragment}
+**Turn and talk (60 sec):**
 
-**Paired data** can arise in several ways:
+1.  The averages differ by about 11 points. Convinced the course helped?
+2.  What makes it hard to tell from this picture?
+:::
 
--   Two measurements taken on the **same unit**\
-    :white_check_mark: Before vs. after an intervention\
-    :white_check_mark: Same individual under two experimental conditions
+::: notes
+Hook. Let them argue. Most will hedge: the two clouds overlap a lot and the After scores are very spread out (35 to 85), so an 11-point gap looks like it could be noise.
 
--   Measurements on **matched units**\
-    :white_check_mark: Twin/sibling studies\
-    :white_check_mark: Spouses or partners\
-    :white_check_mark: Case–control pairs (matched by age or background for example)
+Before mean = 48.3 (s = 8.9); After mean = 59.2 (s = 15.4).
 
-## Analyzing Paired Data: One-Sample $t$
+Don't reveal yet that these are the same 10 students. That's the next slide.
+:::
 
--   For a matched pairs experiment, we look at the difference between responses for each unit (pair), rather than just the average difference between treatment groups.
+## Same Data, One Change
 
--   Get a new variable of the differences, and do inference for the difference as you would for a single mean.
+Each line connects **one student's** Before and After score.
 
--   Rather than doing inference for a **difference in means**, do inference for the **mean difference**.
+![](figs/sec6p5_caos_pairs.png){fig-align="center" height="270"}
 
-## Inference for Paired Data
+::: {.fragment}
+**Turn and talk (60 sec):** What does this picture show that the last one hid?
+:::
 
-To analyze the differences, we use the same formulas we already learned for a single mean:
+::: notes
+8 of 10 went up (orange), 1 stayed the same (gray, 55 to 55), 1 dropped (blue, 38 to 35).
+
+The point: most of the spread in the first plot is **student-to-student** variation (strong students score high both times). Pairing removes it. What's left is how much each student changed, and that is consistently positive.
+
+Transition: "So let's analyze the *changes*, not the two groups."
+:::
+
+## The Key Idea: Analyze the Differences
+
+**Paired data:** two measurements on the **same unit** (before/after) or on **matched units** (twins, matched case–control pairs).
+
+::: incremental
+-   Compute one difference per pair: $d = \text{After} - \text{Before}$
+-   Now there is just **one sample** of differences.
+-   Do inference for the **mean difference** $\mu_d$, not a difference in means.
+-   It's just the **one-sample $t$**: $\bar x \to \bar x_d$, $s \to s_d$, $n \to n_d$.
+:::
+
+::: notes
+This compresses the original "Context" and "Analyzing Paired Data" slides.
+
+Emphasize the last bullet: there is nothing new to learn today. A paired problem *is* a one-sample problem once you subtract.
+:::
+
+## Inference for Paired Data {.smaller}
+
+Same formulas as for a single mean, applied to the differences:
 
 | Standard Error | Confidence Interval | Hypothesis Test |
 |:-------------------:|:----------------------:|:--------------------------:|
-| $\text{SE}= \frac{s_d}{\sqrt{n_d}}$ | $\bar x_d \pm t^* \frac{s_d}{\sqrt{n_d}}$ | $t=\displaystyle\frac{\bar x_d}{s_d/\sqrt{n_d}}$ |
+| $\text{SE}= \frac{s_d}{\sqrt{n_d}}$ | $\bar x_d \pm t^* \frac{s_d}{\sqrt{n_d}}$ | $t=\displaystyle\frac{\bar x_d - 0}{s_d/\sqrt{n_d}}$ |
 
-where
+-   $\bar x_d$ = mean of the differences, $s_d$ = SD of the differences, $n_d$ = number of pairs
+-   Use a $t$-distribution with $\text{df} = n_d - 1$
 
--   $\bar x_d$ is the average difference
--   $s_d$ is the standard deviation of the differences and
--   $n_d$ is the number of differences (pairs)
+**Conditions:** random sample of differences, and the differences are approximately normal **or** $n_d \ge 30$.
 
-------------------------------------------------------------------------
+::: notes
+Conditions merged onto this slide to save time. With n_d = 10 in the example, they need to eyeball the differences for strong skew or outliers.
 
-### Conditions for t-Inference for Matched Pairs
-
-::: incremental
-1.  Simple random sample of differences\
-2.  Population of differences is...
-    -   approximately normal OR
-
-    -   sample size of differences is large $(n_d\ge 30)$\
+Null value is 0: H0: mu_d = 0 means "no change on average."
 :::
 
+## Example: CAOS Scores {.smaller}
 
-## Summary: Paired Difference in Means
+The CAOS exam tests intro-stats concepts. Students take one version before the course and another after.
 
+<table class="fillin narrow">
+<tr><th class="lab">Student</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+<tr><td class="lab">Before</td><td>43</td><td>40</td><td>48</td><td>65</td><td>60</td><td>48</td><td>43</td><td>38</td><td>43</td><td>55</td></tr>
+<tr><td class="lab">After</td><td>60</td><td>45</td><td>55</td><td>80</td><td>85</td><td>71</td><td>52</td><td>35</td><td>54</td><td>55</td></tr>
+<tr><td class="lab">After − Before</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
 
-1. **Paired data** arise when two measurements come from the same unit or from matched units.  
+a)  Why is a paired design better here than two separate groups of students?
 
-2. **Key idea**: Reduce paired data to a single set of *differences* and analyze those.  
+::: {.ws .ed contenteditable="true"}
+:::
 
-3. **Inference**: Apply one-sample $t$ methods to the differences, checking usual conditions.  
+b)  Fill in the differences above. Then: <table class="fillin inl"><tr><td class="lab">$\bar x_d$</td><td></td><td class="lab">$s_d$</td><td></td><td class="lab">$n_d$</td><td></td></tr></table>
 
+::: notes
+Data: illustrative sample from the Sec. 6.5 examples doc; real CAOS data are in Exercise C.68 (p. 455).
+
+(a) Each student is their own control. Students differ a lot in ability, and pairing removes that student-to-student variability, so we can see the change more clearly.
+
+(b) Differences: 17, 5, 7, 15, 25, 23, 9, −3, 11, 0.
+x-bar_d = 10.9, s_d = 9.22, n_d = 10.
+
+Quick condition check: differences range from −3 to 25 with no outliers or strong skew, so the t-distribution is reasonable even with n_d = 10.
+:::
+
+## Example: CAOS Scores (continued) {.smaller}
+
+Recall: use your $\bar x_d$, $s_d$, and $n_d$ from part (b).
+
+c)  Test whether scores at the end of the course are higher, on average, than at the beginning.
+
+:::: columns
+::: {.column width="40%"}
+Hypotheses:
+
+::: ws-l
+:::
+:::
+
+::: {.column width="60%"}
+SE, test statistic, and p-value:
+
+::: ws-l
+:::
+:::
+::::
+
+Conclusion in context:
+
+::: {.ws .ed contenteditable="true"}
+:::
+
+::: notes
+H0: mu_d = 0 vs Ha: mu_d > 0, where mu_d = mean (After − Before) CAOS score for all such students.
+
+SE = 9.22 / sqrt(10) = 2.915
+t = 10.9 / 2.915 = 3.74, df = 9
+One-sided p-value = 0.0023.
+
+Conclusion: strong evidence that mean CAOS scores are higher after the course than before.
+
+Possible aside if someone asks: "higher after" isn't automatically "because of the course" without a control group (they might also improve just from taking the test twice).
+:::
+
+## Example: CAOS Scores (continued) {.smaller}
+
+Recall: use your $\bar x_d$, $s_d$, and $n_d$ from part (b). For $\text{df} = 9$, $t^* = 2.262$.
+
+d)  What is the average increase? Find a 95% confidence interval for the mean improvement in CAOS scores.
+
+::: ws-l
+:::
+
+Interpret the interval in context:
+
+::: {.ws-l .ed contenteditable="true"}
+:::
+
+::: notes
+Average increase: x-bar_d = 10.9 points.
+
+10.9 ± 2.262(2.915) = 10.9 ± 6.59, so (4.31, 17.49).
+
+Interpretation: we are 95% confident that the mean improvement in CAOS score after the course is between about 4.3 and 17.5 points for this population of students.
+
+0 is not in the interval, which matches the test in (c).
+:::
+
+## Paired $t$ in R {.smaller}
+
+```{r}
+#| collapse: true
+caos <- data.frame(Before = c(43, 40, 48, 65, 60, 48, 43, 38, 43, 55),
+                   After  = c(60, 45, 55, 80, 85, 71, 52, 35, 54, 55))
+caos <- caos |> mutate(diff = After - Before)
+
+# Paired: one-sample t on the differences
+favstats(~ diff, data = caos)
+confint(t.test(~ diff, data = caos))
+
+# Ignoring the pairing: treat Before and After as two separate groups
+caos_long <- data.frame(Time  = rep(c("Before", "After"), each = 10),
+                        Score = c(caos$Before, caos$After))
+confint(t.test(Score ~ Time, data = caos_long))
+```
+
+**Turn and talk (30 sec):** Why is the last interval so much wider?
+
+::: notes
+favstats should match part (b): mean 10.9, sd 9.22, n 10. The paired interval is (4.31, 17.49), same as part (d). That's the whole lesson: a paired analysis is just a one-sample t on the differences.
+
+The last line treats Before and After as two independent groups (Welch two-sample t, After − Before since "After" sorts first): about (−1.16, 22.96). It includes 0. Same data, but the student-to-student variation is left in the SE, which buries the effect. This is the first scatterplot from the hook vs. the second.
+
+R chunk was not run when this deck was built; check the output fits on render.
+:::
+
+## Wrapping Up
+
+::: incremental
+1.  **Paired data**: two measurements on the same unit or on matched units.
+2.  **Key idea**: subtract within each pair, then work with one sample of differences.
+3.  **Inference**: one-sample $t$ methods on the differences, $\text{df} = n_d - 1$, checking the usual conditions.
+4.  **Why pair?** It removes unit-to-unit variability, so real effects are easier to detect.
+:::

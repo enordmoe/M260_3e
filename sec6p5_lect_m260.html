@@ -6,8 +6,8 @@
 <script src="sec6p5_lect_m260_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="sec6p5_lect_m260_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="sec6p5_lect_m260_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="sec6p5_lect_m260_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.42">
+<link href="sec6p5_lect_m260_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Math 260 Applied Statistics">
   <title>6.5 Paired Difference in Means</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="sec6p5_lect_m260_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="sec6p5_lect_m260_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -28,8 +31,74 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="sec6p5_lect_m260_files/libs/revealjs/dist/theme/quarto-1246092c7357598352506a630e966e2e.css">
+  <link rel="stylesheet" href="sec6p5_lect_m260_files/libs/revealjs/dist/theme/quarto-fe1b06afc5958099a575323cff4e8791.css">
   <link href="sec6p5_lect_m260_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="sec6p5_lect_m260_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="sec6p5_lect_m260_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -123,6 +192,28 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  .reveal .ws   { height: 2.5em; }
+  .reveal .ws-l { height: 5em; }
+  /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+  .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+    color: #1a3a8a; outline: none; }
+  .reveal .ws.ed   { min-height: 2.5em; }
+  .reveal .ws-l.ed { min-height: 5em; }
+  .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+  .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+  .reveal table.fillin th, .reveal table.fillin td {
+    border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+    padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+  .reveal table.fillin .lab { width: auto; font-weight: bold; }
+  .reveal table.fillin.narrow th, .reveal table.fillin.narrow td { width: 2.4em; padding: 0.2em 0.2em; }
+  .reveal table.fillin.narrow .lab { width: auto; }
+  .reveal .smaller p { margin: 12px 0; }
+  .reveal table.fillin.narrow th, .reveal table.fillin.narrow td { height: 1.4em !important;
+    padding: 0.05em 0.2em !important; }
+  .reveal table.fillin.inl { display: inline-table; vertical-align: middle; margin: 0 0 0 0.4em; }
+  .reveal table.fillin.inl td { height: 1.8em !important; padding: 0.05em 0.4em !important; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -140,41 +231,91 @@ Math 260 Applied Statistics
 </div>
 
 </section>
-<section id="outline" class="slide level2">
-<h2>Outline</h2>
-<ul>
-<li>Paired data<br>
-</li>
-<li>Analyzing paired data<br>
-</li>
-<li>Inference for paired data</li>
-<li>Conditions</li>
-</ul>
+<section id="did-the-stats-course-help" class="slide level2 smaller">
+<h2>Did the Stats Course Help?</h2>
+<p>Ten students took a stats-concepts test <strong>before</strong> and <strong>after</strong> an intro stats course.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/sec6p5_caos_groups.png" class="quarto-figure quarto-figure-center" height="270"></p>
+</figure>
+</div>
+<div class="fragment">
+<p><strong>Turn and talk (60 sec):</strong></p>
+<ol type="1">
+<li>The averages differ by about 11 points. Convinced the course helped?</li>
+<li>What makes it hard to tell from this picture?</li>
+</ol>
+</div>
+<aside class="notes">
+<p>Hook. Let them argue. Most will hedge: the two clouds overlap a lot and the After scores are very spread out (35 to 85), so an 11-point gap looks like it could be noise.</p>
+<p>Before mean = 48.3 (s = 8.9); After mean = 59.2 (s = 15.4).</p>
+<p>Don’t reveal yet that these are the same 10 students. That’s the next slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="context-inference-about-the-difference-in-means-for-paired-data" class="slide level2">
-<h2>Context: Inference about the Difference in Means for Paired Data</h2>
-<p><strong>Paired data</strong> can arise in several ways:</p>
-<ul>
-<li><p>Two measurements taken on the <strong>same unit</strong><br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Before vs.&nbsp;after an intervention<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Same individual under two experimental conditions</p></li>
-<li><p>Measurements on <strong>matched units</strong><br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Twin/sibling studies<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Spouses or partners<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Case–control pairs (matched by age or background for example)</p></li>
-</ul>
+<section id="same-data-one-change" class="slide level2">
+<h2>Same Data, One Change</h2>
+<p>Each line connects <strong>one student’s</strong> Before and After score.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/sec6p5_caos_pairs.png" class="quarto-figure quarto-figure-center" height="270"></p>
+</figure>
+</div>
+<div class="fragment">
+<p><strong>Turn and talk (60 sec):</strong> What does this picture show that the last one hid?</p>
+</div>
+<aside class="notes">
+<p>8 of 10 went up (orange), 1 stayed the same (gray, 55 to 55), 1 dropped (blue, 38 to 35).</p>
+<p>The point: most of the spread in the first plot is <strong>student-to-student</strong> variation (strong students score high both times). Pairing removes it. What’s left is how much each student changed, and that is consistently positive.</p>
+<p>Transition: “So let’s analyze the <em>changes</em>, not the two groups.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="analyzing-paired-data-one-sample-t" class="slide level2">
-<h2>Analyzing Paired Data: One-Sample <span class="math inline">\(t\)</span></h2>
+<section id="the-key-idea-analyze-the-differences" class="slide level2">
+<h2>The Key Idea: Analyze the Differences</h2>
+<p><strong>Paired data:</strong> two measurements on the <strong>same unit</strong> (before/after) or on <strong>matched units</strong> (twins, matched case–control pairs).</p>
 <ul>
-<li><p>For a matched pairs experiment, we look at the difference between responses for each unit (pair), rather than just the average difference between treatment groups.</p></li>
-<li><p>Get a new variable of the differences, and do inference for the difference as you would for a single mean.</p></li>
-<li><p>Rather than doing inference for a <strong>difference in means</strong>, do inference for the <strong>mean difference</strong>.</p></li>
+<li class="fragment">Compute one difference per pair: <span class="math inline">\(d = \text{After} - \text{Before}\)</span></li>
+<li class="fragment">Now there is just <strong>one sample</strong> of differences.</li>
+<li class="fragment">Do inference for the <strong>mean difference</strong> <span class="math inline">\(\mu_d\)</span>, not a difference in means.</li>
+<li class="fragment">It’s just the <strong>one-sample <span class="math inline">\(t\)</span></strong>: <span class="math inline">\(\bar x \to \bar x_d\)</span>, <span class="math inline">\(s \to s_d\)</span>, <span class="math inline">\(n \to n_d\)</span>.</li>
 </ul>
+<aside class="notes">
+<p>This compresses the original “Context” and “Analyzing Paired Data” slides.</p>
+<p>Emphasize the last bullet: there is nothing new to learn today. A paired problem <em>is</em> a one-sample problem once you subtract.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="inference-for-paired-data" class="slide level2">
+<section id="inference-for-paired-data" class="slide level2 smaller">
 <h2>Inference for Paired Data</h2>
-<p>To analyze the differences, we use the same formulas we already learned for a single mean:</p>
+<p>Same formulas as for a single mean, applied to the differences:</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 28%">
@@ -192,39 +333,327 @@ Math 260 Applied Statistics
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(\text{SE}= \frac{s_d}{\sqrt{n_d}}\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\bar x_d \pm t^* \frac{s_d}{\sqrt{n_d}}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(t=\displaystyle\frac{\bar x_d}{s_d/\sqrt{n_d}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(t=\displaystyle\frac{\bar x_d - 0}{s_d/\sqrt{n_d}}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>where</p>
 <ul>
-<li><span class="math inline">\(\bar x_d\)</span> is the average difference</li>
-<li><span class="math inline">\(s_d\)</span> is the standard deviation of the differences and</li>
-<li><span class="math inline">\(n_d\)</span> is the number of differences (pairs)</li>
+<li><span class="math inline">\(\bar x_d\)</span> = mean of the differences, <span class="math inline">\(s_d\)</span> = SD of the differences, <span class="math inline">\(n_d\)</span> = number of pairs</li>
+<li>Use a <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(\text{df} = n_d - 1\)</span></li>
 </ul>
+<p><strong>Conditions:</strong> random sample of differences, and the differences are approximately normal <strong>or</strong> <span class="math inline">\(n_d \ge 30\)</span>.</p>
+<aside class="notes">
+<p>Conditions merged onto this slide to save time. With n_d = 10 in the example, they need to eyeball the differences for strong skew or outliers.</p>
+<p>Null value is 0: H0: mu_d = 0 means “no change on average.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section class="slide level2">
-
-<h3 id="conditions-for-t-inference-for-matched-pairs">Conditions for t-Inference for Matched Pairs</h3>
-<div>
-<ol type="1">
-<li class="fragment">Simple random sample of differences<br>
-</li>
-<li class="fragment">Population of differences is…
-<ul>
-<li class="fragment"><p>approximately normal OR</p></li>
-<li class="fragment"><p>sample size of differences is large <span class="math inline">\((n_d\ge 30)\)</span><br>
-</p></li>
-</ul></li>
+<section id="example-caos-scores" class="slide level2 smaller">
+<h2>Example: CAOS Scores</h2>
+<p>The CAOS exam tests intro-stats concepts. Students take one version before the course and another after.</p>
+<table class="fillin narrow">
+<tbody><tr>
+<th class="lab">
+Student
+</th>
+<th>
+A
+</th>
+<th>
+B
+</th>
+<th>
+C
+</th>
+<th>
+D
+</th>
+<th>
+E
+</th>
+<th>
+F
+</th>
+<th>
+G
+</th>
+<th>
+H
+</th>
+<th>
+I
+</th>
+<th>
+J
+</th>
+</tr>
+<tr>
+<td class="lab">
+Before
+</td>
+<td>
+43
+</td>
+<td>
+40
+</td>
+<td>
+48
+</td>
+<td>
+65
+</td>
+<td>
+60
+</td>
+<td>
+48
+</td>
+<td>
+43
+</td>
+<td>
+38
+</td>
+<td>
+43
+</td>
+<td>
+55
+</td>
+</tr>
+<tr>
+<td class="lab">
+After
+</td>
+<td>
+60
+</td>
+<td>
+45
+</td>
+<td>
+55
+</td>
+<td>
+80
+</td>
+<td>
+85
+</td>
+<td>
+71
+</td>
+<td>
+52
+</td>
+<td>
+35
+</td>
+<td>
+54
+</td>
+<td>
+55
+</td>
+</tr>
+<tr>
+<td class="lab">
+After − Before
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+</tbody></table>
+<ol type="a">
+<li>Why is a paired design better here than two separate groups of students?</li>
 </ol>
+<div class="ws ed" contenteditable="true">
+
 </div>
+<ol start="2" type="a">
+<li>Fill in the differences above. Then:
+<table class="fillin inl">
+<tbody><tr>
+<td class="lab">
+<span class="math inline">\(\bar x_d\)</span>
+</td>
+<td>
+</td>
+<td class="lab">
+<span class="math inline">\(s_d\)</span>
+</td>
+<td>
+</td>
+<td class="lab">
+<span class="math inline">\(n_d\)</span>
+</td>
+<td>
+</td>
+</tr>
+</tbody></table></li>
+</ol>
+<aside class="notes">
+<p>Data: illustrative sample from the Sec. 6.5 examples doc; real CAOS data are in Exercise C.68 (p.&nbsp;455).</p>
+<ol type="a">
+<li><p>Each student is their own control. Students differ a lot in ability, and pairing removes that student-to-student variability, so we can see the change more clearly.</p></li>
+<li><p>Differences: 17, 5, 7, 15, 25, 23, 9, −3, 11, 0. x-bar_d = 10.9, s_d = 9.22, n_d = 10.</p></li>
+</ol>
+<p>Quick condition check: differences range from −3 to 25 with no outliers or strong skew, so the t-distribution is reasonable even with n_d = 10.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="summary-paired-difference-in-means" class="slide level2">
-<h2>Summary: Paired Difference in Means</h2>
+<section id="example-caos-scores-continued" class="slide level2 smaller">
+<h2>Example: CAOS Scores (continued)</h2>
+<p>Recall: use your <span class="math inline">\(\bar x_d\)</span>, <span class="math inline">\(s_d\)</span>, and <span class="math inline">\(n_d\)</span> from part (b).</p>
+<ol start="3" type="a">
+<li>Test whether scores at the end of the course are higher, on average, than at the beginning.</li>
+</ol>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Hypotheses:</p>
+<div class="ws-l">
+
+</div>
+</div><div class="column" style="width:60%;">
+<p>SE, test statistic, and p-value:</p>
+<div class="ws-l">
+
+</div>
+</div></div>
+<p>Conclusion in context:</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<aside class="notes">
+<p>H0: mu_d = 0 vs Ha: mu_d &gt; 0, where mu_d = mean (After − Before) CAOS score for all such students.</p>
+<p>SE = 9.22 / sqrt(10) = 2.915 t = 10.9 / 2.915 = 3.74, df = 9 One-sided p-value = 0.0023.</p>
+<p>Conclusion: strong evidence that mean CAOS scores are higher after the course than before.</p>
+<p>Possible aside if someone asks: “higher after” isn’t automatically “because of the course” without a control group (they might also improve just from taking the test twice).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="example-caos-scores-continued-1" class="slide level2 smaller">
+<h2>Example: CAOS Scores (continued)</h2>
+<p>Recall: use your <span class="math inline">\(\bar x_d\)</span>, <span class="math inline">\(s_d\)</span>, and <span class="math inline">\(n_d\)</span> from part (b). For <span class="math inline">\(\text{df} = 9\)</span>, <span class="math inline">\(t^* = 2.262\)</span>.</p>
+<ol start="4" type="a">
+<li>What is the average increase? Find a 95% confidence interval for the mean improvement in CAOS scores.</li>
+</ol>
+<div class="ws-l">
+
+</div>
+<p>Interpret the interval in context:</p>
+<div class="ws-l ed" contenteditable="true">
+
+</div>
+<aside class="notes">
+<p>Average increase: x-bar_d = 10.9 points.</p>
+<p>10.9 ± 2.262(2.915) = 10.9 ± 6.59, so (4.31, 17.49).</p>
+<p>Interpretation: we are 95% confident that the mean improvement in CAOS score after the course is between about 4.3 and 17.5 points for this population of students.</p>
+<p>0 is not in the interval, which matches the test in (c).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="paired-t-in-r" class="slide level2 smaller">
+<h2>Paired <span class="math inline">\(t\)</span> in R</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>caos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Before =</span> <span class="fu">c</span>(<span class="dv">43</span>, <span class="dv">40</span>, <span class="dv">48</span>, <span class="dv">65</span>, <span class="dv">60</span>, <span class="dv">48</span>, <span class="dv">43</span>, <span class="dv">38</span>, <span class="dv">43</span>, <span class="dv">55</span>),</span>
+<span id="cb1-2"><a href=""></a>                   <span class="at">After  =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">45</span>, <span class="dv">55</span>, <span class="dv">80</span>, <span class="dv">85</span>, <span class="dv">71</span>, <span class="dv">52</span>, <span class="dv">35</span>, <span class="dv">54</span>, <span class="dv">55</span>))</span>
+<span id="cb1-3"><a href=""></a>caos <span class="ot">&lt;-</span> caos <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">diff =</span> After <span class="sc">-</span> Before)</span>
+<span id="cb1-4"><a href=""></a></span>
+<span id="cb1-5"><a href=""></a><span class="co"># Paired: one-sample t on the differences</span></span>
+<span id="cb1-6"><a href=""></a><span class="fu">favstats</span>(<span class="sc">~</span> diff, <span class="at">data =</span> caos)</span>
+<span id="cb1-7"><a href=""></a><span class="do">##  min  Q1 median   Q3 max mean       sd  n missing</span></span>
+<span id="cb1-8"><a href=""></a><span class="do">##   -3 5.5     10 16.5  25 10.9 9.218942 10       0</span></span>
+<span id="cb1-9"><a href=""></a><span class="fu">confint</span>(<span class="fu">t.test</span>(<span class="sc">~</span> diff, <span class="at">data =</span> caos))</span>
+<span id="cb1-10"><a href=""></a><span class="do">##   mean of x    lower    upper level</span></span>
+<span id="cb1-11"><a href=""></a><span class="do">## 1      10.9 4.305166 17.49483  0.95</span></span>
+<span id="cb1-12"><a href=""></a></span>
+<span id="cb1-13"><a href=""></a><span class="co"># Ignoring the pairing: treat Before and After as two separate groups</span></span>
+<span id="cb1-14"><a href=""></a>caos_long <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Time  =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>), <span class="at">each =</span> <span class="dv">10</span>),</span>
+<span id="cb1-15"><a href=""></a>                        <span class="at">Score =</span> <span class="fu">c</span>(caos<span class="sc">$</span>Before, caos<span class="sc">$</span>After))</span>
+<span id="cb1-16"><a href=""></a><span class="fu">confint</span>(<span class="fu">t.test</span>(Score <span class="sc">~</span> Time, <span class="at">data =</span> caos_long))</span>
+<span id="cb1-17"><a href=""></a><span class="do">##   mean in group After mean in group Before     lower    upper level</span></span>
+<span id="cb1-18"><a href=""></a><span class="do">## 1                59.2                 48.3 -1.155315 22.95531  0.95</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Turn and talk (30 sec):</strong> Why is the last interval so much wider?</p>
+<aside class="notes">
+<p>favstats should match part (b): mean 10.9, sd 9.22, n 10. The paired interval is (4.31, 17.49), same as part (d). That’s the whole lesson: a paired analysis is just a one-sample t on the differences.</p>
+<p>The last line treats Before and After as two independent groups (Welch two-sample t, After − Before since “After” sorts first): about (−1.16, 22.96). It includes 0. Same data, but the student-to-student variation is left in the SE, which buries the effect. This is the first scatterplot from the hook vs.&nbsp;the second.</p>
+<p>R chunk was not run when this deck was built; check the output fits on render.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wrapping-up" class="slide level2">
+<h2>Wrapping Up</h2>
 <ol type="1">
-<li><p><strong>Paired data</strong> arise when two measurements come from the same unit or from matched units.</p></li>
-<li><p><strong>Key idea</strong>: Reduce paired data to a single set of <em>differences</em> and analyze those.</p></li>
-<li><p><strong>Inference</strong>: Apply one-sample <span class="math inline">\(t\)</span> methods to the differences, checking usual conditions.</p></li>
+<li class="fragment"><strong>Paired data</strong>: two measurements on the same unit or on matched units.</li>
+<li class="fragment"><strong>Key idea</strong>: subtract within each pair, then work with one sample of differences.</li>
+<li class="fragment"><strong>Inference</strong>: one-sample <span class="math inline">\(t\)</span> methods on the differences, <span class="math inline">\(\text{df} = n_d - 1\)</span>, checking the usual conditions.</li>
+<li class="fragment"><strong>Why pair?</strong> It removes unit-to-unit variability, so real effects are easier to detect.</li>
 </ol>
 
 </section>
@@ -484,190 +913,173 @@ Math 260 Applied Statistics
     </script>
 
     <script id="quarto-html-after-body" type="application/javascript">
-    window.document.addEventListener("DOMContentLoaded", function (event) {
-      const toggleBodyColorMode = (bsSheetEl) => {
-        const mode = bsSheetEl.getAttribute("data-mode");
-        const bodyEl = window.document.querySelector("body");
-        if (mode === "dark") {
-          bodyEl.classList.add("quarto-dark");
-          bodyEl.classList.remove("quarto-light");
-        } else {
-          bodyEl.classList.add("quarto-light");
-          bodyEl.classList.remove("quarto-dark");
-        }
-      }
-      const toggleBodyColorPrimary = () => {
-        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-        if (bsSheetEl) {
-          toggleBodyColorMode(bsSheetEl);
-        }
-      }
-      toggleBodyColorPrimary();  
-      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-      tabsets.forEach(function(tabset) {
-        const tabby = new Tabby('#' + tabset.id);
-      });
-      const isCodeAnnotation = (el) => {
-        for (const clz of el.classList) {
-          if (clz.startsWith('code-annotation-')) {                     
-            return true;
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
           }
+          return false;
         }
-        return false;
-      }
-      const onCopySuccess = function(e) {
-        // button target
-        const button = e.trigger;
-        // don't keep focus
-        button.blur();
-        // flash "checked"
-        button.classList.add('code-copy-button-checked');
-        var currentTitle = button.getAttribute("title");
-        button.setAttribute("title", "Copied!");
-        let tooltip;
-        if (window.bootstrap) {
-          button.setAttribute("data-bs-toggle", "tooltip");
-          button.setAttribute("data-bs-placement", "left");
-          button.setAttribute("data-bs-title", "Copied!");
-          tooltip = new bootstrap.Tooltip(button, 
-            { trigger: "manual", 
-              customClass: "code-copy-button-tooltip",
-              offset: [0, -8]});
-          tooltip.show();    
-        }
-        setTimeout(function() {
-          if (tooltip) {
-            tooltip.hide();
-            button.removeAttribute("data-bs-title");
-            button.removeAttribute("data-bs-toggle");
-            button.removeAttribute("data-bs-placement");
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
           }
-          button.setAttribute("title", currentTitle);
-          button.classList.remove('code-copy-button-checked');
-        }, 1000);
-        // clear code selection
-        e.clearSelection();
-      }
-      const getTextToCopy = function(trigger) {
-          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-      }
-      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-        text: getTextToCopy
-      });
-      clipboard.on('success', onCopySuccess);
-      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-          text: getTextToCopy,
-          container: window.document.getElementById('quarto-embedded-source-code-modal')
-        });
-        clipboardModal.on('success', onCopySuccess);
-      }
-        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-        var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp('/' + window.location.host + '/');
-        var isInternal = (href) => {
-            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
-        // Inspect non-navigation links and adorn them if external
-     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-        for (var i=0; i<links.length; i++) {
-          const link = links[i];
-          if (!isInternal(link.href)) {
-            // undo the damage that might have been done by quarto-nav.js in the case of
-            // links that we want to consider external
-            if (link.dataset.originalHref !== undefined) {
-              link.href = link.dataset.originalHref;
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
             }
           }
-        }
-      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-        const config = {
-          allowHTML: true,
-          maxWidth: 500,
-          delay: 100,
-          arrow: false,
-          appendTo: function(el) {
-              return el.closest('section.slide') || el.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'light-border',
-          placement: 'bottom-start',
-        };
-        if (contentFn) {
-          config.content = contentFn;
-        }
-        if (onTriggerFn) {
-          config.onTrigger = onTriggerFn;
-        }
-        if (onUntriggerFn) {
-          config.onUntrigger = onUntriggerFn;
-        }
-          config['offset'] = [0,0];
-          config['maxWidth'] = 700;
-        window.tippy(el, config); 
-      }
-      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-      for (var i=0; i<noterefs.length; i++) {
-        const ref = noterefs[i];
-        tippyHover(ref, function() {
-          // use id or data attribute instead here
-          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-          try { href = new URL(href).hash; } catch {}
-          const id = href.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note) {
-            return note.innerHTML;
-          } else {
-            return "";
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
           }
-        });
-      }
-      const findCites = (el) => {
-        const parentEl = el.parentElement;
-        if (parentEl) {
-          const cites = parentEl.dataset.cites;
-          if (cites) {
-            return {
-              el,
-              cites: cites.split(' ')
-            };
-          } else {
-            return findCites(el.parentElement)
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
           }
-        } else {
-          return undefined;
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
         }
-      };
-      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-      for (var i=0; i<bibliorefs.length; i++) {
-        const ref = bibliorefs[i];
-        const citeInfo = findCites(ref);
-        if (citeInfo) {
-          tippyHover(citeInfo.el, function() {
-            var popup = window.document.createElement('div');
-            citeInfo.cites.forEach(function(cite) {
-              var citeDiv = window.document.createElement('div');
-              citeDiv.classList.add('hanging-indent');
-              citeDiv.classList.add('csl-entry');
-              var biblioDiv = window.document.getElementById('ref-' + cite);
-              if (biblioDiv) {
-                citeDiv.innerHTML = biblioDiv.innerHTML;
-              }
-              popup.appendChild(citeDiv);
-            });
-            return popup.innerHTML;
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
           });
         }
-      }
-    });
-    </script>
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
     
 
 </body></html>
