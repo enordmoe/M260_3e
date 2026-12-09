@@ -28,7 +28,7 @@ In this group project, you and your peers will conduct an analysis to address a 
 
 You will have two options for the data you use:
 
-1. **Use a dataset from the course's `math260projdata` package**. This is a curated collection of real-world datasets (e.g., `coasters`, `happiness`, `wind_projects`, `house_2022`, `volcanoes`) prepared specifically for this course. These are already cleaned and ready to use in R and fit the recommended requirements for data to use. Accessing this package is described in more detail below.
+1. **Use a dataset from the course's `math260projdata` package**. This is a curated collection of 43 real-world datasets (e.g., `gss2024`, `births2014`, `class_size`, `field_goals`, `coasters`, `happiness`) prepared specifically for this course. These are already cleaned and ready to use in R and fit the recommended requirements for data to use. Accessing this package is described in more detail below.
 
 2. **Collect your own data** (e.g., sports statistics from a reliable web-based source, movie information from IMDB, etc.), or use another existing dataset from R, such as those in the **Lock5Data** package or other relevant R packages.
 
@@ -62,7 +62,7 @@ Form a group of 2 or 3 students to work together on the project. Submit the name
 
 Choose a creative name for your group and describe the question of interest you wish to answer and your data collection plan. Your question should be substantive and interesting to the members of your group. Try to identify at least 3 **quantitative** variables and 3 **categorical** variables, as these will form the foundation of your analysis. Submit a detailed description of your data collection plan. Depending on the approach you choose, this step will differ:
 
--   **If using a math260projdata dataset**, briefly note which dataset you're using and confirm you've reviewed its documentation (variable descriptions, units, any known limitations). Minimal additional cleaning should be needed, but describe any preliminary steps you expect to prepare it for your specific analysis.
+-   **If using a math260projdata dataset**, briefly note which dataset you're using and confirm you've reviewed its documentation (variable descriptions, units, any known limitations). Also state how the data were collected (a random sample, a randomized experiment, an ongoing process, or a complete population), since this determines what conclusions your inference can support. Minimal additional cleaning should be needed, but describe any preliminary steps you expect to prepare it for your specific analysis.
 -   **If using other existing data**, explain where and how you will obtain the dataset. Describe any preparations needed for the data analysis, such as cleaning or formatting. If working with a community organization, describe the data available to you or how you plan to collect additional data.
 -   **If conducting an experiment**, describe the experimental design, including the procedure, the justification for your chosen design, and how data will be collected.
 -   **If conducting a survey** (not recommended), describe the population of interest, your sampling method, and include a copy of any questionnaire you intend to use. Be clear on why you chose this population, how you will obtain a random sample and how you will ensure a good response rate.
@@ -153,12 +153,27 @@ Each member will evaluate their groupmates’ contributions. Peer evaluations wi
 ### The Course Dataset Package: `math260projdata` (recommended)
 
 The most convenient place to find a suitable dataset is the course R package
-**[math260projdata](https://github.com/enordmoe/math260projdata)** which includes 23
+**[math260projdata](https://github.com/enordmoe/math260projdata)** which includes 43
 datasets on a variety of topics selected specifically for this project. Every dataset already meets the
 data requirements above, has been cleaned and checked for data quality
 problems, and comes with a help page documenting what each row represents,
-every variable, and where the data came from. Topics range from movies,
-music, and roller coasters to volcanoes, elections, and world happiness.
+every variable, and where the data came from. Topics range from national
+surveys, medical and education experiments, and NFL and MLB games to movies,
+music, roller coasters, volcanoes, elections, and world happiness.
+
+The overview page groups the datasets by how the data were collected:
+
+- **Random samples, randomized experiments, and ongoing processes.** Both
+  confidence intervals and hypothesis tests have a clear meaning. Most of these
+  help pages have a *Design* section explaining how the data were collected and
+  what conclusions they support, along with *Suggested questions* to get you
+  started.
+- **Complete populations and collections.** These contain a whole population
+  or a complete list, so there is no sampling error. You can still use
+  hypothesis tests to ask whether a difference or relationship could be
+  explained by chance alone, but confidence intervals are harder to interpret.
+  Read the *Inference with population data* section on the help page before
+  choosing one of these.
 
 Install the package once (you will need the `remotes` package first):
 
@@ -167,18 +182,22 @@ install.packages("remotes")
 remotes::install_github("enordmoe/math260projdata")
 ```
 
+If you installed the package before this term, run the same command again to
+get the current version.
+
 Then, in any Quarto document or R session:
 
 ``` r
 library(math260projdata)
 
-?math260projdata     # overview of all 23 datasets
-?coffee              # full documentation for any one dataset
-head(coffee)         # first rows
+?math260projdata     # overview of all 43 datasets
+?gss2024             # full documentation for any one dataset
+head(gss2024)        # first rows
 ```
 
 Browse the overview page, read the help pages for two or three datasets that
-interest your group, and look at what one row represents before committing.
+interest your group, and look at what one row represents and how the data were
+collected before committing.
 Choosing from the package means your dataset is pre-approved — your proposal
 can focus on your research questions rather than on defending the data.
 
