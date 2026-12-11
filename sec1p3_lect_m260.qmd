@@ -8,6 +8,27 @@ format:
     reveal-options:
       slideNumber: true
     html-math-method: katex
+    include-in-header:
+      text: |
+        <style>
+        .reveal .ws   { height: 2.5em; }
+        .reveal .ws-l { height: 5em; }
+        /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+        .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+          color: #1a3a8a; outline: none; }
+        .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws-l.ed { min-height: 5em; }
+        .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+        .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+        .reveal table.fillin th, .reveal table.fillin td {
+          border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+          padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+        .reveal table.fillin .lab { width: auto; font-weight: bold; }
+        /* compact grids for question lists: smaller type, shorter rows, plain left-aligned question text */
+        .reveal table.fillin.compact { font-size: 0.8em; }
+        .reveal table.fillin.compact th, .reveal table.fillin.compact td { height: 1.7em; padding: 0.1em 0.4em; }
+        .reveal table.fillin .q { width: auto; font-weight: normal; text-align: left; }
+        </style>
 title-slide-attributes:
   data-background-color: "#EA6820"
 from: markdown+emoji
@@ -29,6 +50,24 @@ library(nycflights13)
 -   **Experiment** a study in which the researcher actively controls one or more of the explanatory variables.
     -   Purpose: investigate cause-and-effect relationships
 
+
+## Example 1: Exercise and Mood {.smaller}
+
+Does exercise increase mood-enhancing chemicals in the brain? Is each study an **experiment** or an **observational study**?
+
+<table class="fillin compact">
+<tr><th class="q">Study</th><th style="width:10em;">Experiment or observational?</th></tr>
+<tr><td class="q">&#40;a) We contact a random sample of 100 people, record how much each person exercises, and measure the chemicals in the brain for each person.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;b) Using a random sample of 100 people, we randomly assign half to a regular exercise program for six weeks while the other half make no changes. At the end, we measure the brain chemicals.</td><td>&nbsp;</td></tr>
+</table>
+
+::: notes
+(a) Observational: people chose how much to exercise; we only recorded it.
+
+(b) Experiment: the researchers assigned who exercised.
+
+Both use a random sample, so both can generalize to the population; only (b) can show cause and effect. Previews the scope-of-inference figure at the end.
+:::
 
 ## Observational Data: Life Expectancy and Internet
 
@@ -63,28 +102,40 @@ gf_point(LifeExpectancy ~ Internet, data = SampCountries) |>
 
 -   Prevents determining causation.
 
-## Examples of Confounding Variables
+## Examples of Confounding Variables {.smaller}
 
 Identify a possible confounding variable:
 
-::: incremental
--   More ice cream sales have been linked to more deaths by drowning.
+<table class="fillin compact">
+<tr><th class="q">Association</th><th style="width:10em;">Confounding variable</th></tr>
+<tr><td class="q">More ice cream sales have been linked to more deaths by drowning.</td><td>&nbsp;</td></tr>
+<tr><td class="q">The total amount of beef consumed and the total amount of pork consumed worldwide are closely related over the past 100 years.</td><td>&nbsp;</td></tr>
+<tr><td class="q">More umbrellas sold correlate with an increase in car accidents.</td><td>&nbsp;</td></tr>
+</table>
 
--   The total amount of beef consumed and the total amount of pork consumed worldwide are closely related over the past 100 years.
+::: notes
+-   Ice cream and drowning: hot weather / summer (more ice cream and more swimming).
+-   Beef and pork: world population and income growth (more people, richer diets).
+-   Umbrellas and accidents: rain.
 
--   More umbrellas sold correlate with an increase in car accidents.
+Push for the "associated with both" check: rain increases umbrella sales *and* car accidents.
 :::
 
-## Examples of Confounding Variables (continued)
+## Examples of Confounding Variables (continued) {.smaller}
 
 Identify a possible confounding variable:
 
-::: incremental
--   People who vacation in Europe have fewer cavities.
+<table class="fillin compact">
+<tr><th class="q">Association</th><th style="width:10em;">Confounding variable</th></tr>
+<tr><td class="q">People who vacation in Europe have fewer cavities.</td><td>&nbsp;</td></tr>
+<tr><td class="q">Children who take music lessons perform better in school.</td><td>&nbsp;</td></tr>
+<tr><td class="q">People who smoke are more likely to get lung cancer (???)</td><td>&nbsp;</td></tr>
+</table>
 
--   Children who take music lessons perform better in school.
-
--   People who smoke are more likely to get lung cancer (???)
+::: notes
+-   Europe and cavities: income/wealth (affords travel and dental care).
+-   Music lessons and school: family income, parents' education or involvement.
+-   Smoking and lung cancer: the tobacco industry (and R. A. Fisher) argued a genetic factor could cause both. We can't randomly assign people to smoke, so the case was built from many observational studies, animal experiments, dose-response, and biology. A good lead-in to why experiments matter.
 :::
 
 ## Life Expectancy and Internet Revisited
@@ -111,6 +162,54 @@ Eliminate confounding factors by **randomization**
 
 -   Randomly assign values of the explanatory variable in an experiment.
 
+
+## Case Study: Can Ten Minutes with a Dog Lower Your Stress?
+
+**In your teams of 3:** read the study description and work through the case study handout.
+
+-   Refer to the **Key ideas** boxes at the start of each part.
+-   One completed copy per team at the end of class.
+
+
+::: notes
+Pendry & Vandagriff (2019), AERA Open: 249 WSU students randomized to hands-on petting, observation, slideshow, or waitlist the week before finals; response = salivary cortisol 25 min after. Hands-on was lower than each of the other three after adjusting for wake-up cortisol and time awake.
+
+Circulate. Common sticking points: B3 (which group is the control), B4 (why the observation and slideshow groups), B5 (who could be blind).
+:::
+
+## Case Study Debrief {.smaller}
+
+**Confounding variables your teams found (A2):**
+
+::: ws-l
+:::
+
+**In the dog study:**
+
+-   Control group (B3):
+
+::: ws
+:::
+
+-   Groups that work like a placebo (B4):
+
+::: ws
+:::
+
+-   Who could be kept blind (B5):
+
+::: ws
+:::
+
+::: notes
+Collect 2–3 confounders on the board (workload, liking animals, having a pet at home, overall mental health, papers and exams due). Check each against "associated with both."
+
+-   Control: the waitlist group (no animal contact).
+-   Placebo-like: observation and slideshow get part of the experience without touching the animals; they show it's the interaction, not just seeing animals.
+-   Blind: not the students or handlers, but the lab staff who measure cortisol could be.
+
+Then move on to the formal design slides; the definitions should feel familiar now.
+:::
 
 ## {.smaller}
 ### Three Famous Experiments 
@@ -177,7 +276,23 @@ Eliminate confounding factors by **randomization**
 -   **Double-blind study** neither the participant nor the evaluator knows the participant's treatment
 
 ::: notes
-use CNN dog study to discuss principles
+Tie back to the case study: waitlist = control group (B3); observation and slideshow work like a placebo (B4); students and handlers can't be blind, but the lab staff measuring cortisol can (B5).
+:::
+
+## Example 2: Caffeine and Learning {.smaller}
+
+Does ingesting caffeine help mice learn the way through a maze faster? Describe a well-designed randomized experiment to test this. Give all details, including the use of placebos and blinding. You have 20 mice to work with.
+
+::: {.ws-l .ed contenteditable="true"}
+:::
+
+::: {.ws-l .ed contenteditable="true"}
+:::
+
+::: notes
+Sample answer: Number the mice 1–20 and use `sample(1:20, 10)` to choose 10 for caffeine; the other 10 get a placebo (same liquid, no caffeine) given the same way. The person timing the mice in the maze doesn't know which mice got caffeine; the mice don't know either, so it's effectively double-blind. Response: time to get through the maze (or number of trials to learn it). Compare the two groups' average times.
+
+Possible matched pairs follow-up: each mouse runs under both conditions, in random order, on different days (but a mouse may learn the maze the first time, so a different maze for each run).
 :::
 
 ## Two Types of Randomized Experiments
@@ -202,6 +317,8 @@ Migraine study:
 trigger point injections vs botox injections (and a placebo)
 
 Design 1: each person gets both; Design 2: paired based on severity and frequency of headache and each given 1
+
+Practice for both designs: Part D of the dog case study (40 K volunteers), done when we revisit experimental design before Sec 2.1. It replaces the boots example (randomized comparative vs. matched pairs for 100 volunteers), which can go on homework instead.
 :::
 
 ## Randomization and Scope of Inference
@@ -209,6 +326,10 @@ Design 1: each person gets both; Design 2: paired based on severity and frequenc
 ```{r, out.width = "700px",echo=FALSE}
 knitr::include_graphics("figs/statistics1e_fig_01_03.jpg")
 ```
+
+::: notes
+Place the dog study: random assignment, but volunteers rather than a random sample (case study C1 and C2). Causal conclusion yes; generalize only to students like these volunteers.
+:::
 
 ## Using R to Randomly Assign Treatments
 
@@ -244,3 +365,13 @@ slice(newlist, 16:30)
 # Group 3
 slice(newlist, 31:45)
 ```
+
+## Wrapping Up
+
+::: incremental
+-   An association in observational data can come from a **confounding variable**.
+-   **Random assignment** makes treatment groups similar, so it rules out confounding and supports cause and effect.
+-   **Control groups**, **placebos**, and **blinding** keep the comparison fair.
+-   **Randomized comparative** experiments compare separate groups; **matched pairs** compare each case with itself (or with a similar partner).
+-   Random **sampling** lets us generalize; random **assignment** lets us conclude causation.
+:::
