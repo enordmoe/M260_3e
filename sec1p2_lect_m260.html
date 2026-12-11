@@ -98,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="sec1p2_lect_m260_files/libs/revealjs/dist/theme/quarto-ee0336bfab4817eac5b9315e312462d0.css">
+  <link rel="stylesheet" href="sec1p2_lect_m260_files/libs/revealjs/dist/theme/quarto-fe1b06afc5958099a575323cff4e8791.css">
   <link href="sec1p2_lect_m260_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="sec1p2_lect_m260_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="sec1p2_lect_m260_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -192,6 +192,26 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  .reveal .ws   { height: 2.5em; }
+  .reveal .ws-l { height: 5em; }
+  /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+  .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+    color: #1a3a8a; outline: none; }
+  .reveal .ws.ed   { min-height: 2.5em; }
+  .reveal .ws-l.ed { min-height: 5em; }
+  .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+  .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+  .reveal table.fillin th, .reveal table.fillin td {
+    border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+    padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+  .reveal table.fillin .lab { width: auto; font-weight: bold; }
+  .reveal .src { font-size: 0.55em; color: #666; margin-top: 0.3em; }
+  /* compact grids for question lists: smaller type, shorter rows, plain left-aligned question text */
+  .reveal table.fillin.compact { font-size: 0.8em; }
+  .reveal table.fillin.compact th, .reveal table.fillin.compact td { height: 1.7em; padding: 0.1em 0.4em; }
+  .reveal table.fillin .q { width: auto; font-weight: normal; text-align: left; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -216,6 +236,9 @@ Math 260 Applied Statistics
 <section id="warm-up-screen-time" class="slide level2 smaller">
 <h2>Warm-Up: Screen Time</h2>
 <p>In December 2024, Harmony Healthcare IT surveyed <strong>1,001 U.S. adults</strong> about daily smartphone screen time. They reported an average of <strong>5 hrs 16 min/day</strong>.</p>
+<div class="src">
+<p>Source: <a href="https://www.harmonyhit.com/phone-screen-time-statistics/">Harmony Healthcare IT, phone screen time survey</a> (Dec.&nbsp;2024).</p>
+</div>
 <div class="fragment">
 <p><strong>Turn and talk (60 sec):</strong><br>
 1. Who did this survey actually talk to?<br>
@@ -245,45 +268,50 @@ Math 260 Applied Statistics
 </ul>
 </section>
 <section id="screen-time-revisited" class="slide level2 smaller">
-<h2>Screen time revisited</h2>
-<div class="fragment">
+<h2>Screen Time Revisited</h2>
+<p>Recall: Harmony Healthcare IT surveyed 1,001 U.S. adults; average phone screen time was 5 hrs 16 min/day.</p>
 <p><strong>Sample:</strong></p>
-<div style="margin-top: 1.3em;">
-________________________________________________
+<div class="ws">
+
 </div>
-</div>
-<div class="fragment">
 <p><strong>Population:</strong></p>
-<div style="margin-top: 1.3em;">
-________________________________________________
+<div class="ws">
+
 </div>
+<p><strong>The variable (daily screen time): quantitative or categorical?</strong></p>
+<div class="ws">
+
 </div>
-<div class="fragment">
-<p><strong>Quantitative or categorical?</strong></p>
-<div style="margin-top: 1.3em;">
-________________________________
-</div>
-</div>
-<div class="fragment">
-<ul>
-<li>This <strong>gap</strong> between sample and population is the reason <strong>how</strong> you get your sample matters.<br>
-</li>
-<li>What happens when the sampling goes wrong?<br>
-</li>
-</ul>
-</div>
+<aside class="notes">
+<p>Sample: the 1,001 U.S. adults who took the survey.</p>
+<p>Population: all U.S. adults (with smartphones).</p>
+<p>Daily screen time: quantitative.</p>
+<p>Respondents looked up their own screen time on their phones, so the measurement is fairly good. The open question is whether these 1,001 people represent all U.S. adults. That gap is why <em>how</em> you get the sample matters: next slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="can-we-trust-this-poll" class="slide level2 smaller">
 <h2>Can We Trust This Poll?</h2>
+<p>The <strong>gap</strong> between sample and population is why <strong>how</strong> you get your sample matters. What happens when the sampling goes wrong?</p>
 <p>Over 30,000 people participated in an online poll on <strong>cnn.com</strong> in April 2012 asking <em>“Have you ever driven with a pet on your lap?”</em> 34% said yes.</p>
 <div class="fragment">
 <p><strong>Turn and talk (60 sec):</strong> Can we conclude 34% of <em>all</em> drivers have done this? Does it matter that 30,000 is a huge sample?</p>
 </div>
 <aside class="notes">
-<p>Push on the “30,000 is huge though” instinct here — this is the spot to land that sample size and sampling bias are separate problems.<br>
-(a) people with strong opinions are more likely to respond<br>
-(b) it just gives a more precise wrong answer<br>
-(c) no — only to the ones who felt strongly enough to click</p>
+<p>Push on the “30,000 is huge though” instinct here — this is the spot to land that sample size and sampling bias are separate problems.</p>
+<ul>
+<li>Can we conclude 34% of all drivers? No.&nbsp;Only people who visited cnn.com, saw the poll, and chose to click answered. People with strong opinions (or who drive with pets) are more likely to respond.</li>
+<li>Does 30,000 help? No.&nbsp;A huge biased sample just gives a more precise wrong answer.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -309,9 +337,20 @@ ________________________________
 </section>
 <section id="fixing-the-pet-poll" class="slide level2">
 <h2>Fixing the Pet Poll</h2>
-<div class="fragment">
 <p><strong>Turn and talk (60 sec):</strong> How <em>would</em> you select a sample of drivers whose results you could generalize to all drivers?</p>
-</div>
+<aside class="notes">
+<p>Listen for: start from a list of all drivers (e.g., state driver’s license records), pick people at random from that list, and follow up with the ones selected rather than letting people opt in. Leads straight into the simple random sample on the next slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="simple-random-sample" class="slide level2">
 <h2>Simple Random Sample</h2>
@@ -404,26 +443,74 @@ ________________________________
 <section id="poll-which-kind-of-bias" class="slide level2 smaller">
 <h2>Poll: Which Kind of Bias?</h2>
 <p>You want to estimate how many hours a week students at your university spend studying. For each method, is it <strong>representative</strong>, or a specific kind of bias?</p>
-<div class="fragment">
-<p><strong>(a)</strong> Ask students leaving the dining hall around dinner time on a Tuesday.</p>
-</div>
-<div class="fragment">
-<p><strong>(b)</strong> Ask the students in Organic Chemistry.</p>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> Ask all the students on the basketball team.</p>
-</div>
-<div class="fragment">
-<p><strong>(d)</strong> Email all students, use whoever replies.</p>
-</div>
-<div class="fragment">
-<p><strong>(e)</strong> Ask friends on social media to re-share the survey link.</p>
-</div>
-<div class="fragment">
-<p><strong>(f)</strong> Ask a random sample of students.</p>
-</div>
+<table class="fillin compact">
+<tbody><tr>
+<th class="q">
+Method
+</th>
+<th style="width:13em;">
+Representative, or which bias?
+</th>
+</tr>
+<tr>
+<td class="q">
+(a) Ask students leaving the dining hall around dinner time on a Tuesday.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(b) Ask the students in Organic Chemistry.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(c) Ask all the students on the basketball team.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(d) Email all students, use whoever replies.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(e) Ask friends on social media to re-share the survey link.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(f) Ask a random sample of students.
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+</tbody></table>
 <aside class="notes">
 <p>Quick show-of-hands per item works fine here — don’t need a full 60-second turn-and-talk for each of the six; the pace should pick up by (d) or (e) as the pattern becomes familiar.</p>
+<ol type="a">
+<li><p>Undercoverage (sampling bias): misses students who don’t eat dinner there (off-campus, upper-level, those studying at dinner time). Students may argue it’s “pretty random”; it’s convenient, not random.</p></li>
+<li><p>Undercoverage: Orgo students are mostly STEM/pre-health and likely study more than average.</p></li>
+<li><p>Undercoverage: athletes’ schedules and study time differ from typical students.</p></li>
+<li><p>Voluntary response bias: students who reply choose themselves. (Also nonresponse if many don’t reply.)</p></li>
+<li><p>Voluntary response bias, plus undercoverage: only reaches your friends’ networks.</p></li>
+<li><p>Representative (protects against sampling bias). Nonresponse or response bias could still creep in.</p></li>
+</ol>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -438,26 +525,91 @@ ________________________________
 </section>
 <section id="one-more-time-end-to-end-employment-surveys" class="slide level2 smaller">
 <h2>One More Time, End to End: Employment Surveys</h2>
-<p>Employment statistics in the US come from two nationwide monthly surveys: the <strong>Current Population Survey (CPS)</strong> samples about 60,000 US households and records each resident’s employment status, job type, and demographics. The <strong>Current Employment Statistics (CES)</strong> survey samples 140,000 nonfarm businesses and government agencies and records payroll jobs, pay rates, and related info for each firm.</p>
+<p>Employment statistics in the US come from two nationwide monthly surveys: the <strong>Current Population Survey (CPS)</strong> samples about 60,000 US households and records each resident’s employment status, job type, and demographics. The <strong>Current Employment Statistics (CES)</strong> survey samples about 119,000 nonfarm businesses and government agencies and records payroll jobs, pay rates, and related info for each firm.</p>
+<div class="src">
+<p>Source: <a href="https://www.bls.gov/web/empsit/ces_cps_trends.htm">BLS, Comparing employment from the BLS household and payroll surveys</a>.</p>
+</div>
+<aside class="notes">
+<p>BLS: CPS about 60,000 eligible households; CES about 119,000 businesses and government agencies covering about 622,000 worksites. (Older versions of this example used 140,000.)</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="employment-surveys-questions" class="slide level2 smaller">
 <h2>Employment Surveys: Questions</h2>
-<div class="fragment">
 <p><strong>(a)</strong> What is the population in the CPS survey? In the CES survey?</p>
-<p><br><br><strong>CPS:</strong> ________________________ <strong>CES:</strong> ________________________</p>
-</div>
-<div class="fragment">
-<p><strong>(b)</strong> Which survey would answer: <em>do larger companies tend to pay more?</em></p>
-<p><br>________________________________________________</p>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> Which survey would answer: <em>what percent of Americans are self-employed?</em></p>
-<p><br>________________________________________________</p>
-</div>
-<div class="fragment">
-<p><strong>(d)</strong> Which survey would answer: <em>are married men more or less likely to be employed than single men?</em></p>
-<p><br>________________________________________________</p>
-</div>
+<table class="fillin compact">
+<tbody><tr>
+<td class="q">
+CPS population:
+</td>
+<td style="width:20em;">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+CES population:
+</td>
+<td style="width:20em;">
+&nbsp;
+</td>
+</tr>
+</tbody></table>
+<p>Which survey, <strong>CPS</strong> or <strong>CES</strong>, would answer each question?</p>
+<table class="fillin compact">
+<tbody><tr>
+<td class="q">
+(b) Do larger companies tend to pay more?
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(c) What percent of Americans are self-employed?
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+<tr>
+<td class="q">
+(d) Are married men more or less likely to be employed than single men?
+</td>
+<td>
+&nbsp;
+</td>
+</tr>
+</tbody></table>
+<aside class="notes">
+<ol type="a">
+<li><p>CPS: all US households (residents). CES: all US nonfarm businesses and government agencies.</p></li>
+<li><p>CES: the cases are firms, with size and pay recorded for each.</p></li>
+<li><p>CPS: self-employed people don’t show up on business payrolls, so CES can’t see them.</p></li>
+<li><p>CPS: marital status and sex are recorded for people, not firms.</p></li>
+</ol>
+<p>Key idea: the cases in the sample determine which questions the data can answer.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="data-collection-and-bias" class="slide level2">
 <h2>Data Collection and Bias</h2>
@@ -545,67 +697,67 @@ ________________________________
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">195</td>
-<td style="text-align: left;">Sophomore</td>
-<td style="text-align: left;">M</td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;">Olympic</td>
-<td style="text-align: left;">Math</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">74</td>
-<td style="text-align: right;">210</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">630</td>
-<td style="text-align: right;">660</td>
-<td style="text-align: right;">1290</td>
-<td style="text-align: right;">2.75</td>
-<td style="text-align: right;">70</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">195</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">118</td>
+<td style="text-align: left;">99</td>
 <td style="text-align: left;">Sophomore</td>
 <td style="text-align: left;">M</td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Nobel</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: left;">Math</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">72</td>
-<td style="text-align: right;">260</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">550</td>
-<td style="text-align: right;">550</td>
-<td style="text-align: right;">1100</td>
-<td style="text-align: right;">2.50</td>
-<td style="text-align: right;">50</td>
+<td style="text-align: right;">128</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">118</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">1150</td>
+<td style="text-align: right;">3.70</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">51</td>
+<td style="text-align: left;">FirstYear</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Olympic</td>
+<td style="text-align: left;">Verbal</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">590</td>
+<td style="text-align: right;">580</td>
+<td style="text-align: right;">1170</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">51</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">130</td>
-<td style="text-align: left;">Sophomore</td>
+<td style="text-align: left;">167</td>
+<td style="text-align: left;">Junior</td>
 <td style="text-align: left;">M</td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Nobel</td>
 <td style="text-align: left;">Verbal</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">78</td>
-<td style="text-align: right;">200</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">165</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">700</td>
+<td style="text-align: right;">630</td>
 <td style="text-align: right;">600</td>
-<td style="text-align: right;">1300</td>
-<td style="text-align: right;">3.50</td>
-<td style="text-align: right;">68</td>
+<td style="text-align: right;">1230</td>
+<td style="text-align: right;">2.97</td>
+<td style="text-align: right;">73</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: left;">130</td>
+<td style="text-align: left;">167</td>
 </tr>
 </tbody>
 </table>
@@ -679,67 +831,67 @@ ________________________________
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">25</td>
-<td style="text-align: left;">Sophomore</td>
-<td style="text-align: left;">M</td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;">Olympic</td>
-<td style="text-align: left;">Math</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">70</td>
-<td style="text-align: right;">167</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">550</td>
-<td style="text-align: right;">680</td>
-<td style="text-align: right;">1230</td>
-<td style="text-align: right;">3.3</td>
-<td style="text-align: right;">74</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: left;">25</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">64</td>
+<td style="text-align: left;">33</td>
 <td style="text-align: left;">FirstYear</td>
 <td style="text-align: left;">M</td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Olympic</td>
-<td style="text-align: left;">Verbal</td>
+<td style="text-align: left;">Math</td>
+<td style="text-align: right;">10</td>
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">73</td>
-<td style="text-align: right;">215</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">187</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">600</td>
-<td style="text-align: right;">600</td>
-<td style="text-align: right;">1200</td>
-<td style="text-align: right;">3.4</td>
-<td style="text-align: right;">96</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">1060</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">68</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: left;">64</td>
+<td style="text-align: left;">33</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">131</td>
-<td style="text-align: left;">Senior</td>
-<td style="text-align: left;">F</td>
+<tr class="even">
+<td style="text-align: left;">187</td>
+<td style="text-align: left;">Sophomore</td>
+<td style="text-align: left;">M</td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Nobel</td>
 <td style="text-align: left;">Math</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">68</td>
-<td style="text-align: right;">140</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">198</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">540</td>
-<td style="text-align: right;">680</td>
-<td style="text-align: right;">1220</td>
-<td style="text-align: right;">3.6</td>
-<td style="text-align: right;">78</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: left;">131</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">1170</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">187</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">42</td>
+<td style="text-align: left;">Sophomore</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Nobel</td>
+<td style="text-align: left;">Verbal</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">580</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">1120</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">42</td>
 </tr>
 </tbody>
 </table>

@@ -7,6 +7,28 @@ format:
     theme: [default, custom.scss]
     reveal-options:
       slideNumber: true
+    include-in-header:
+      text: |
+        <style>
+        .reveal .ws   { height: 2.5em; }
+        .reveal .ws-l { height: 5em; }
+        /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+        .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+          color: #1a3a8a; outline: none; }
+        .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws-l.ed { min-height: 5em; }
+        .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+        .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+        .reveal table.fillin th, .reveal table.fillin td {
+          border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+          padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+        .reveal table.fillin .lab { width: auto; font-weight: bold; }
+        .reveal .src { font-size: 0.55em; color: #666; margin-top: 0.3em; }
+        /* compact grids for question lists: smaller type, shorter rows, plain left-aligned question text */
+        .reveal table.fillin.compact { font-size: 0.8em; }
+        .reveal table.fillin.compact th, .reveal table.fillin.compact td { height: 1.7em; padding: 0.1em 0.4em; }
+        .reveal table.fillin .q { width: auto; font-weight: normal; text-align: left; }
+        </style>
 title-slide-attributes:
   data-background-color: "#EA6820"
 from: markdown+emoji
@@ -34,6 +56,10 @@ In December 2024, Harmony Healthcare IT surveyed **1,001 U.S. adults**
 about daily smartphone screen time. They reported an average of **5 hrs 16
 min/day**.
 
+::: src
+Source: [Harmony Healthcare IT, phone screen time survey](https://www.harmonyhit.com/phone-screen-time-statistics/) (Dec. 2024).
+:::
+
 ::: {.fragment}
 **Turn and talk (60 sec):**   
 1. Who did this survey actually talk to?  
@@ -57,32 +83,38 @@ better once they've already felt the gap between "who we asked" and
     learn about the population.
 :::
 
-## Screen time revisited {.smaller}
- 
-::: {.fragment}
+## Screen Time Revisited {.smaller}
+
+Recall: Harmony Healthcare IT surveyed 1,001 U.S. adults; average phone screen time was 5 hrs 16 min/day.
+
 **Sample:**
 
-<div style="margin-top: 1.3em;">________________________________________________</div>
+::: ws
 :::
 
-::: {.fragment}
 **Population:**
 
-<div style="margin-top: 1.3em;">________________________________________________</div>
+::: ws
 :::
 
-::: {.fragment}
-**Quantitative or categorical?**
+**The variable (daily screen time): quantitative or categorical?**
 
-<div style="margin-top: 1.3em;">________________________________</div>
+::: ws
 :::
-::: {.fragment}
-* This **gap** between sample and population is the reason **how** you get
-your sample matters.   
-* What happens when the sampling goes wrong?  
+
+::: notes
+Sample: the 1,001 U.S. adults who took the survey.
+
+Population: all U.S. adults (with smartphones).
+
+Daily screen time: quantitative.
+
+Respondents looked up their own screen time on their phones, so the measurement is fairly good. The open question is whether these 1,001 people represent all U.S. adults. That gap is why *how* you get the sample matters: next slide.
 :::
 
 ## Can We Trust This Poll? {.smaller}
+
+The **gap** between sample and population is why **how** you get your sample matters. What happens when the sampling goes wrong?
 
 Over 30,000 people participated in an online poll on **cnn.com** in
 April 2012 asking *"Have you ever driven with a pet on your lap?"*
@@ -95,10 +127,10 @@ done this? Does it matter that 30,000 is a huge sample?
 
 ::: notes
 Push on the "30,000 is huge though" instinct here — this is the spot
-to land that sample size and sampling bias are separate problems.  
-(a) people with strong opinions are more likely to respond  
-(b) it just gives a more precise wrong answer  
-(c) no — only to the ones who felt strongly enough to click  
+to land that sample size and sampling bias are separate problems.
+
+-   Can we conclude 34% of all drivers? No. Only people who visited cnn.com, saw the poll, and chose to click answered. People with strong opinions (or who drive with pets) are more likely to respond.
+-   Does 30,000 help? No. A huge biased sample just gives a more precise wrong answer.
 :::
 
 
@@ -115,9 +147,11 @@ to land that sample size and sampling bias are separate problems.
 
 ## Fixing the Pet Poll
 
-::: {.fragment}
 **Turn and talk (60 sec):** How *would* you select a sample of
 drivers whose results you could generalize to all drivers?
+
+::: notes
+Listen for: start from a list of all drivers (e.g., state driver's license records), pick people at random from that list, and follow up with the ones selected rather than letting people opt in. Leads straight into the simple random sample on the next slide.
 :::
 
 
@@ -187,34 +221,32 @@ You want to estimate how many hours a week students at your
 university spend studying. For each method, is it **representative**,
 or a specific kind of bias?
 
-::: {.fragment}
-**(a)** Ask students leaving the dining hall around dinner time on a Tuesday.
-:::
-
-::: {.fragment}
-**(b)** Ask the students in Organic Chemistry.
-:::
-
-::: {.fragment}
-**(c)** Ask all the students on the basketball team.
-:::
-
-::: {.fragment}
-**(d)** Email all students, use whoever replies.
-:::
-
-::: {.fragment}
-**(e)** Ask friends on social media to re-share the survey link.
-:::
-
-::: {.fragment}
-**(f)** Ask a random sample of students.
-:::
+<table class="fillin compact">
+<tr><th class="q">Method</th><th style="width:13em;">Representative, or which bias?</th></tr>
+<tr><td class="q">&#40;a) Ask students leaving the dining hall around dinner time on a Tuesday.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;b) Ask the students in Organic Chemistry.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;c) Ask all the students on the basketball team.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;d) Email all students, use whoever replies.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;e) Ask friends on social media to re-share the survey link.</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;f) Ask a random sample of students.</td><td>&nbsp;</td></tr>
+</table>
 
 ::: notes
 Quick show-of-hands per item works fine here — don't need a full
 60-second turn-and-talk for each of the six; the pace should pick up
 by (d) or (e) as the pattern becomes familiar.
+
+(a) Undercoverage (sampling bias): misses students who don't eat dinner there (off-campus, upper-level, those studying at dinner time). Students may argue it's "pretty random"; it's convenient, not random.
+
+(b) Undercoverage: Orgo students are mostly STEM/pre-health and likely study more than average.
+
+(c) Undercoverage: athletes' schedules and study time differ from typical students.
+
+(d) Voluntary response bias: students who reply choose themselves. (Also nonresponse if many don't reply.)
+
+(e) Voluntary response bias, plus undercoverage: only reaches your friends' networks.
+
+(f) Representative (protects against sampling bias). Nonresponse or response bias could still creep in.
 :::
 
 ## One More Time, End to End: Employment Surveys {.smaller}
@@ -223,35 +255,44 @@ Employment statistics in the US come from two nationwide monthly
 surveys: the **Current Population Survey (CPS)** samples about 60,000
 US households and records each resident's employment status, job
 type, and demographics. The **Current Employment Statistics (CES)**
-survey samples 140,000 nonfarm businesses and government agencies and
+survey samples about 119,000 nonfarm businesses and government agencies and
 records payroll jobs, pay rates, and related info for each firm.
+
+::: src
+Source: [BLS, Comparing employment from the BLS household and payroll surveys](https://www.bls.gov/web/empsit/ces_cps_trends.htm).
+:::
+
+::: notes
+BLS: CPS about 60,000 eligible households; CES about 119,000 businesses and government agencies covering about 622,000 worksites. (Older versions of this example used 140,000.)
+:::
 
 ## Employment Surveys: Questions {.smaller}
 
-::: {.fragment}
 **(a)** What is the population in the CPS survey? In the CES survey?
 
-<br><br>**CPS:** ________________________  **CES:** ________________________
-:::
+<table class="fillin compact">
+<tr><td class="q">CPS population:</td><td style="width:20em;">&nbsp;</td></tr>
+<tr><td class="q">CES population:</td><td style="width:20em;">&nbsp;</td></tr>
+</table>
 
-::: {.fragment}
-**(b)** Which survey would answer: *do larger companies tend to pay more?*
+Which survey, **CPS** or **CES**, would answer each question?
 
-<br>________________________________________________
-:::
+<table class="fillin compact">
+<tr><td class="q">&#40;b) Do larger companies tend to pay more?</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;c) What percent of Americans are self-employed?</td><td>&nbsp;</td></tr>
+<tr><td class="q">&#40;d) Are married men more or less likely to be employed than single men?</td><td>&nbsp;</td></tr>
+</table>
 
-::: {.fragment}
-**(c)** Which survey would answer: *what percent of Americans are
-self-employed?*
+::: notes
+(a) CPS: all US households (residents). CES: all US nonfarm businesses and government agencies.
 
-<br>________________________________________________
-:::
+(b) CES: the cases are firms, with size and pay recorded for each.
 
-::: {.fragment}
-**(d)** Which survey would answer: *are married men more or less likely to
-be employed than single men?*
+(c) CPS: self-employed people don't show up on business payrolls, so CES can't see them.
 
-<br>________________________________________________
+(d) CPS: marital status and sex are recorded for people, not firms.
+
+Key idea: the cases in the sample determine which questions the data can answer.
 :::
 
 ## Data Collection and Bias
