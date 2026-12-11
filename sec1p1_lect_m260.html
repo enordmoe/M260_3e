@@ -6,8 +6,8 @@
 <script src="sec1p1_lect_m260_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="sec1p1_lect_m260_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="sec1p1_lect_m260_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="sec1p1_lect_m260_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.42">
+<link href="sec1p1_lect_m260_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Math 260 Applied Statistics">
   <title>Sec 1.1: The Structure of Data</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="sec1p1_lect_m260_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="sec1p1_lect_m260_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -29,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="sec1p1_lect_m260_files/libs/revealjs/dist/theme/quarto-2f366650f320edcfcf53d73c80250a32.css">
+  <link rel="stylesheet" href="sec1p1_lect_m260_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="sec1p1_lect_m260_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="sec1p1_lect_m260_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="sec1p1_lect_m260_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -123,6 +126,22 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  .reveal .ws   { height: 2.5em; }
+  .reveal .ws-l { height: 5em; }
+  /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+  .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+    color: #1a3a8a; outline: none; }
+  .reveal .ws.ed   { min-height: 2.5em; }
+  .reveal .ws-l.ed { min-height: 5em; }
+  .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+  .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+  .reveal table.fillin th, .reveal table.fillin td {
+    border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+    padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+  .reveal table.fillin .lab { width: auto; font-weight: bold; }
+  .reveal .src { font-size: 0.55em; color: #666; margin-top: 0.3em; }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -140,294 +159,488 @@ Math 260 Applied Statistics
 </div>
 
 </section>
-<section id="outline" class="slide level2">
-<h2>Outline</h2>
-<ul>
-<li>Data</li>
-<li>Cases and variables</li>
-<li>Categorical and quantitative variables</li>
-<li>Explanatory and response variables</li>
-</ul>
+<section id="warm-up-patients-in-an-icu" class="slide level2 smaller">
+<h2>Warm-up: Patients in an ICU</h2>
+<p>Data on patients admitted to an intensive care unit (ICU):</p>
+<div style="font-size: 0.8em;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ID</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Sex</th>
+<th style="text-align: right;">Infection</th>
+<th style="text-align: right;">Systolic</th>
+<th style="text-align: right;">HeartRate</th>
+<th style="text-align: right;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="src">
+<p>Sex: 0 = male, 1 = female; Infection: 0 = no, 1 = yes; Status: 0 = lived, 1 = died. Source: Lock5Data <code>ICUAdmissions</code> (200 ICU patients).</p>
+</div>
+<p><strong>Turn and talk (60 sec)</strong></p>
+<ol type="1">
+<li>What does one row of this table describe?</li>
+<li>Which columns would it make sense to <em>average</em>? Which could you only <em>count</em>?</li>
+<li>If doctors wanted to predict whether a patient survives (<code>Status</code>), which column might help?</li>
+</ol>
+<aside class="notes">
+<p>Purpose: let students find cases, variables, the categorical/quantitative split, and explanatory/response before they get the vocabulary.</p>
+<ol type="1">
+<li>One row = one patient (a case). Each column is a variable.</li>
+<li>Average: Age, Systolic (blood pressure), HeartRate. Count only: Sex, Infection, Status, even though they are stored as 0/1. ID is a label, not a quantity. This sets up the “numbers that aren’t quantities” slide later.</li>
+<li>Age, Infection, Systolic, etc. could help predict Status. That is explanatory vs.&nbsp;response, which comes at the end of the day.</li>
+</ol>
+<p>Come back to this slide on the definitions slides: “patients were our cases.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="data" class="slide level2">
-<h2>Data</h2>
+<section id="data-cases-and-variables" class="slide level2">
+<h2>Data, Cases, and Variables</h2>
 <ul>
 <li><p>Data are measurements taken on a set of individual units</p></li>
-<li><p>Data is typically stored and presented in a <em>dataset</em>, comprised of variables measured on cases</p></li>
+<li><p>Data is typically stored and presented in a <em>dataset</em>, comprised of variables measured on cases</p>
+<ul>
+<li>The <span style="color:red;">cases</span> (or <em>units</em>) are the people or objects we collect information about: the <strong>rows</strong>.</li>
+<li>A <span style="color:red;">variable</span> is any characteristic recorded for each case: the <strong>columns</strong>.</li>
+</ul></li>
+<li><p>A <span style="color:red;">categorical</span> variable puts each case into one of several groups. A <span style="color:red;">quantitative</span> variable records a numerical quantity; adding and averaging make sense.</p></li>
 </ul>
+<aside class="notes">
+<p>Point back to the warm-up: patients = cases; Age, Sex, … = variables. Sex, Infection, Status are categorical even though coded 0/1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="the-data-family-tree" class="slide level2">
 <h2>The Data Family Tree</h2>
 
 <img data-src="figs/data_family_tree.png" class="r-stretch quarto-figure-center"><p class="caption">Diagram of the Data Family Tree</p></section>
-<section>
-<section id="cautions-in-research" class="title-slide slide level1 center">
-<h1>Cautions in Research</h1>
-
-</section>
-<section id="the-challenge-of-categorization" class="slide level2">
-<h2>The Challenge of Categorization</h2>
+<section id="numbers-that-arent-quantities" class="slide level2">
+<h2>Numbers That Aren’t Quantities</h2>
 <ul>
-<li><strong>Race and Categorization in Research</strong>
+<li><p>A number in a dataset is not automatically quantitative. Ask: <strong>does averaging it make sense?</strong></p>
 <ul>
-<li>To understand systemic racism, we categorize people by race, even though race is a social construct.
-<ul>
-<li>We use statistics to measure the impacts of systemic racism within these socially constructed categories.</li>
+<li>ID numbers, flight numbers, ZIP codes: categorical labels</li>
+<li>0/1 codes (like <code>Sex</code>, <code>Infection</code>, <code>Status</code> in the ICU data): categorical</li>
 </ul></li>
-<li>In studying health risks, we categorize by biological traits that may correlate with racial groups, helping to identify disease risk factors.</li>
-</ul></li>
+<li><p><strong>Careful</strong>: Dates need to be handled with care and are not typical quantitative variables. Context is everything!</p></li>
 </ul>
+<aside class="notes">
+<p>Dates: month and day can be treated as quantitative (days since Jan 1, a trend over the year) or as categories (month as a season or group). It depends on the question.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="gender-and-discrimination" class="slide level2">
-<h2>Gender and Discrimination</h2>
-<ul>
-<li><p><strong>The <a href="https://www.transhealthsa.com/wp-content/uploads/2017/05/The-Gender-Unicorn.pdf">Gender Unicorn</a></strong> <img data-src="images/clipboard-1506884744.png" class="absolute" style="top: 0px; right: 0px; width: 100px; "></p>
-<ul>
-<li>To measure salary discrimination, we classify individuals by sex/gender.
-<ul>
-<li>How do we accurately measure salary discrimination across diverse gender identities?</li>
-</ul></li>
-<li>We consider biological characteristics to estimate the risk of sex-linked medical conditions.</li>
-</ul></li>
-</ul>
-</section>
-<section id="ethical-and-methodological-implications" class="slide level2">
-<h2>Ethical and Methodological Implications</h2>
-<ul>
-<li>While categorizing people can help us measure important effects, it also risks oversimplification and reinforcing stereotypes.</li>
-<li>How can researchers balance the need for categorization with the complexities of individual identities?</li>
-</ul>
-</section></section>
-<section>
-<section id="sample-data-sets" class="title-slide slide level1 center">
-<h1>Sample Data Sets</h1>
-
-</section>
-<section id="the-american-community-survey" class="slide level2 smaller">
-<h2>The American Community Survey</h2>
-
-<img data-src="figs/ACS_data.png" style="width:90.0%" class="r-stretch"><ul>
-<li>Rows are cases</li>
-<li>Columns are variables</li>
-</ul>
-</section>
-<section id="covid-19-data-by-county" class="slide level2">
-<h2>COVID-19 Data by County</h2>
-
-<img data-src="figs/covid-19_mich_data.png" class="r-stretch"></section>
-<section id="flights-data" class="slide level2 smaller">
-<h2>Flights Data</h2>
-<p>Source: <a href="https://www.transtats.bts.gov/ONTIME/Index.aspx">US Bureau of Transportation Statistics</a></p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: right;">flight</th>
-<th style="text-align: left;">tailnum</th>
-<th style="text-align: left;">origin</th>
-<th style="text-align: right;">month</th>
-<th style="text-align: right;">day</th>
-<th style="text-align: right;">distance</th>
-<th style="text-align: right;">air_time</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">655</td>
-<td style="text-align: left;">N847UA</td>
-<td style="text-align: left;">EWR</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">719</td>
-<td style="text-align: right;">107</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1223</td>
-<td style="text-align: left;">N4XDAA</td>
-<td style="text-align: left;">EWR</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">1372</td>
-<td style="text-align: right;">198</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4672</td>
-<td style="text-align: left;">N13914</td>
-<td style="text-align: left;">EWR</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">872</td>
-<td style="text-align: right;">122</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">321</td>
-<td style="text-align: left;">N503AA</td>
-<td style="text-align: left;">LGA</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">733</td>
-<td style="text-align: right;">126</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">1006</td>
-<td style="text-align: left;">N317NB</td>
-<td style="text-align: left;">JFK</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">187</td>
-<td style="text-align: right;">33</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1854</td>
-<td style="text-align: left;">N317NB</td>
-<td style="text-align: left;">LGA</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1076</td>
-<td style="text-align: right;">161</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="fragment">
-<p>Categorical - tailnum, origin, flight</p>
-<p>Quantitative - distance, air_time, month, day</p>
-</div>
-<div class="fragment">
-<p><strong>Careful</strong>: Dates need to be handled with care and are not typical quantitative variables. Context is everything!</p>
-</div>
-</section>
-<section id="flights-data-sets-part-2" class="slide level2 smaller">
-<h2>Flights Data Sets: Part 2</h2>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
+<section id="example-1-2025-hollywood-movies" class="slide level2 smaller">
+<h2>Example 1: 2025 Hollywood Movies</h2>
+<p>The top 7 movies of 2025 by domestic opening weekend gross. RottenTomatoes = critics’ score (0–100), Budget and OpeningWeekend in millions of dollars.</p>
+<div style="font-size: 0.8em;">
+<table class="caption-top" style="width:100%;">
 <colgroup>
-<col style="width: 5%">
-<col style="width: 40%">
-<col style="width: 7%">
-<col style="width: 9%">
-<col style="width: 6%">
-<col style="width: 3%">
-<col style="width: 5%">
-<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">faa</th>
-<th style="text-align: left;">name</th>
-<th style="text-align: right;">lat</th>
-<th style="text-align: right;">lon</th>
-<th style="text-align: right;">alt</th>
-<th style="text-align: right;">tz</th>
-<th style="text-align: left;">dst</th>
-<th style="text-align: left;">tzone</th>
+<th>Movie</th>
+<th>LeadStudio</th>
+<th style="text-align: center;">RottenTomatoes</th>
+<th>Genre</th>
+<th style="text-align: center;">Budget</th>
+<th style="text-align: center;">OpeningWeekend</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">04G</td>
-<td style="text-align: left;">Lansdowne Airport</td>
-<td style="text-align: right;">41.13</td>
-<td style="text-align: right;">-80.62</td>
-<td style="text-align: right;">1044</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/New_York</td>
+<td>A Minecraft Movie</td>
+<td>Warner Bros.&nbsp;/ Legendary</td>
+<td style="text-align: center;">47</td>
+<td>Adventure / Comedy</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">162.8</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">06A</td>
-<td style="text-align: left;">Moton Field Municipal Airport</td>
-<td style="text-align: right;">32.46</td>
-<td style="text-align: right;">-85.68</td>
-<td style="text-align: right;">264</td>
-<td style="text-align: right;">-6</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/Chicago</td>
+<td>Wicked: For Good</td>
+<td>Universal Pictures</td>
+<td style="text-align: center;">66</td>
+<td>Musical / Fantasy</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">147.0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">06C</td>
-<td style="text-align: left;">Schaumburg Regional</td>
-<td style="text-align: right;">41.99</td>
-<td style="text-align: right;">-88.10</td>
-<td style="text-align: right;">801</td>
-<td style="text-align: right;">-6</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/Chicago</td>
+<td>Lilo &amp; Stitch</td>
+<td>Walt Disney Pictures</td>
+<td style="text-align: center;">73</td>
+<td>Family / Sci-Fi</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">146.0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">06N</td>
-<td style="text-align: left;">Randall Airport</td>
-<td style="text-align: right;">41.43</td>
-<td style="text-align: right;">-74.39</td>
-<td style="text-align: right;">523</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/New_York</td>
+<td>Superman</td>
+<td>Warner Bros.&nbsp;Pictures</td>
+<td style="text-align: center;">83</td>
+<td>Action / Adventure</td>
+<td style="text-align: center;">225</td>
+<td style="text-align: center;">125.0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">09J</td>
-<td style="text-align: left;">Jekyll Island Airport</td>
-<td style="text-align: right;">31.07</td>
-<td style="text-align: right;">-81.43</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/New_York</td>
+<td>Fantastic Four: First Steps</td>
+<td>Marvel Studios / Disney</td>
+<td style="text-align: center;">86</td>
+<td>Action / Sci-Fi</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">117.6</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">0A9</td>
-<td style="text-align: left;">Elizabethton Municipal Airport</td>
-<td style="text-align: right;">36.37</td>
-<td style="text-align: right;">-82.17</td>
-<td style="text-align: right;">1593</td>
-<td style="text-align: right;">-5</td>
-<td style="text-align: left;">A</td>
-<td style="text-align: left;">America/New_York</td>
+<td>Zootopia 2</td>
+<td>Walt Disney Animation</td>
+<td style="text-align: center;">92</td>
+<td>Animation / Comedy</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">100.3</td>
+</tr>
+<tr class="odd">
+<td>Jurassic World Rebirth</td>
+<td>Universal Pictures</td>
+<td style="text-align: center;">50</td>
+<td>Action / Sci-Fi</td>
+<td style="text-align: center;">225</td>
+<td style="text-align: center;">92.0</td>
 </tr>
 </tbody>
 </table>
 </div>
+<div class="src">
+<p>Data: The Numbers (Fri–Sun opening weekend gross; reported production budget); Rotten Tomatoes critics’ score as of Dec.&nbsp;2026.</p>
 </div>
-</section></section>
-<section>
-<section id="explanatory-and-response-variables" class="title-slide slide level1 center">
-<h1>Explanatory and Response Variables</h1>
+<ol type="a">
+<li>What are the cases in this dataset?</li>
+</ol>
+<div class="ws">
 
+</div>
+<aside class="notes">
+<ol type="a">
+<li>Cases: the movies (the top-7 2025 movies by domestic opening weekend).</li>
+</ol>
+<p>Zootopia 2 and Jurassic World Rebirth opened on a Wednesday; their OpeningWeekend values are the Friday–Sunday gross of opening week.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="definitions" class="slide level2">
-<h2>Definitions</h2>
+<section id="example-1-continued" class="slide level2 smaller">
+<h2>Example 1 (continued)</h2>
+<p>Recall: the cases are 7 movies. Variables: LeadStudio, RottenTomatoes (critics’ score, 0–100), Genre, Budget ($M), OpeningWeekend ($M).</p>
+<ol start="2" type="a">
+<li>Identify each variable as quantitative or categorical:</li>
+</ol>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>LeadStudio</th>
+<th>RottenTomatoes</th>
+<th>Genre</th>
+<th>Budget</th>
+<th>OpeningWeekend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cat. or Quant.?</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="a">
+<li>Name a question we might ask about this dataset that is about:</li>
+</ol>
+<p>A single variable:</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<p>A relationship between two of the variables:</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<aside class="notes">
+<ol start="2" type="a">
+<li><p>LeadStudio: categorical. RottenTomatoes: quantitative. Genre: categorical. Budget: quantitative. OpeningWeekend: quantitative. Movie (title) is an identifier for each case.</p></li>
+<li><p>Sample answers:</p></li>
+</ol>
+<ul>
+<li>Single variable: What is the average budget of these movies? What proportion are Action films? How spread out are the critics’ scores?</li>
+<li>Relationship: Do movies with higher budgets have bigger opening weekends? Do critics’ scores differ by genre? Is the critics’ score related to opening weekend gross? (Here, not much: Minecraft had the lowest score and the biggest opening.)</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="categorizing-people-a-caution" class="slide level2 smaller">
+<h2>Categorizing People: A Caution</h2>
+<ul>
+<li>To understand systemic racism, we categorize people by race, even though race is a social construct.</li>
+<li>To measure salary discrimination, we classify by sex/gender. How do we measure it across diverse gender identities? (<a href="https://www.transhealthsa.com/wp-content/uploads/2017/05/The-Gender-Unicorn.pdf">Gender Unicorn</a>)</li>
+<li>In health research, biological traits help estimate the risk of sex-linked conditions.</li>
+<li>Categorizing helps us measure important effects, but risks oversimplification and reinforcing stereotypes.</li>
+</ul>
+<p><strong>Turn and talk (60 sec):</strong> The ICU data coded <code>Sex</code> as 0 or 1. Who might not fit these two categories? What would a researcher gain, and what would they lose, by adding more categories?</p>
+<aside class="notes">
+<p>Who might not fit: intersex patients; nonbinary or transgender patients, depending on whether the record means sex or gender identity (the dataset doesn’t say which, which is itself a point worth making).</p>
+<p>Gain from more categories: a more accurate description of people; groups that were hidden become visible and can be studied.</p>
+<p>Lose: each group gets smaller, so comparisons are less precise and you need more data; categories with very few cases may be hard to report without identifying individuals; results are harder to compare with older studies that used two categories.</p>
+<p>Takeaway: every coding choice is a tradeoff, and the categories a study chooses shape what it can find. Foreshadows sample size and precision later in the course.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="explanatory-and-response-variables" class="slide level2">
+<h2>Explanatory and Response Variables</h2>
 <p>If we are using one variable to help us understand or predict values of another variable, we call the former the <span style="color:red;">explanatory</span> variable and the latter the <span style="color:red;">response</span> variable.</p>
+<aside class="notes">
+<p>Back to the warm-up: Age, Infection, etc. (explanatory) might help predict Status (response).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="explanatory-and-reponse-variables-example-1" class="slide level2">
-<h2>Explanatory and Reponse Variables: Example 1</h2>
-<p>Question: Does meditation help reduce stress?</p>
+<section id="example-2-music-and-recall" class="slide level2 smaller">
+<h2>Example 2: Music and Recall</h2>
+<p>Does listening to music while studying affect how well students remember material (compared to studying in silence)?</p>
+<ol type="a">
+<li>What are the cases?</li>
+</ol>
+<div class="ws">
 
-<img data-src="https://media.npr.org/assets/img/2014/01/07/mindfulness_wide-b20c3525971d5796eba9ad993463fffe8faf2bcb-s1500-c85.jpg" class="r-stretch"><p>Source: <a href="https://www.npr.org/sections/health-shots/2014/01/07/260470831/mindfulness-meditation-can-help-relieve-anxiety-and-depression">NPR</a></p>
-</section>
-<section id="explanatory-and-reponse-variables-example-2" class="slide level2">
-<h2>Explanatory and Reponse Variables: Example 2</h2>
-<p>Question: Is coffee helpful for people with depression?</p>
-<div class="fragment">
-<p><img data-src="figs/coffee_article.png"></p>
-<p>Source: <a href="https://www.nbcnews.com/health/health-news/coffee-can-cut-depression-risk-women-flna1c9453823">NBC Health News</a></p>
 </div>
+<ol start="2" type="a">
+<li>What are the variables, and is each categorical or quantitative?</li>
+</ol>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Variable</th>
+<th>Cat. or Quant.?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="a">
+<li>Which variable is explanatory? Which is the response?</li>
+</ol>
+<div class="ws">
+
+</div>
+<aside class="notes">
+<ol type="a">
+<li><p>Cases: the students in the study.</p></li>
+<li><p>Study condition (music or silence): categorical. Recall (score on a memory test): quantitative.</p></li>
+<li><p>Explanatory: study condition. Response: recall score.</p></li>
+</ol>
+<p>Tip: the response is the outcome we care about; the explanatory variable is what we think might affect it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="data-is-everywhere" class="slide level2">
-<h2>Data is Everywhere!</h2>
-<p>Examples</p>
+<section id="quick-self-quiz-explanatory-and-response" class="slide level2 smaller">
+<h2>Quick Self-Quiz: Explanatory and Response</h2>
+<p>In each situation, give the explanatory variable and the response variable.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Explanatory</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a) Does yoga help reduce stress?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>b) Does coffee lower the risk of depression?</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>c) Is hyperactivity in children affected by sugar consumption?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<ol type="a">
+<li><p>Explanatory: yoga (yes/no or amount). Response: stress level.</p></li>
+<li><p>Explanatory: coffee consumption (cups per day). Response: depression (diagnosed or not). From a Nurses’ Health Study analysis (NBC News, 2011): observational, so coffee drinkers may differ in other ways (overall health, sleep).</p></li>
+<li><p>Explanatory: sugar consumption. Response: hyperactivity. If students ask: double-blind experiments generally find no effect of sugar on children’s behavior (e.g., Wolraich et al., JAMA 1995 meta-analysis); parents’ expectations seem to drive what they see. Good lead-in to Sec 1.2–1.3.</p></li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wrapping-up" class="slide level2">
+<h2>Wrapping Up</h2>
 <ul>
-<li><p><a href="https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges">US News and World Report National University Rankings</a></p>
-<ul>
-<li><a href="https://www.usnews.com/best-colleges/kalamazoo-college-2275">No place like home</a></li>
-</ul></li>
-<li><p><a href="http://www.data.gov/">US Government’s Open Data</a></p></li>
-<li><p><a href="https://www.cdc.gov/covid-data-tracker/#cases/">CDC COVID Data Tracker</a></p></li>
+<li class="fragment">A dataset records <strong>variables</strong> (columns) for each <strong>case</strong> (row).</li>
+<li class="fragment"><strong>Categorical</strong> variables sort cases into groups; <strong>quantitative</strong> variables record numbers where averaging makes sense.</li>
+<li class="fragment">IDs, ZIP codes, and 0/1 codes are categorical; dates depend on context.</li>
+<li class="fragment">The <strong>explanatory</strong> variable is used to understand or predict the <strong>response</strong> variable.</li>
 </ul>
 
-</section></section>
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -619,7 +832,7 @@ Math 260 Applied Statistics
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -684,190 +897,173 @@ Math 260 Applied Statistics
     </script>
 
     <script id="quarto-html-after-body" type="application/javascript">
-    window.document.addEventListener("DOMContentLoaded", function (event) {
-      const toggleBodyColorMode = (bsSheetEl) => {
-        const mode = bsSheetEl.getAttribute("data-mode");
-        const bodyEl = window.document.querySelector("body");
-        if (mode === "dark") {
-          bodyEl.classList.add("quarto-dark");
-          bodyEl.classList.remove("quarto-light");
-        } else {
-          bodyEl.classList.add("quarto-light");
-          bodyEl.classList.remove("quarto-dark");
-        }
-      }
-      const toggleBodyColorPrimary = () => {
-        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-        if (bsSheetEl) {
-          toggleBodyColorMode(bsSheetEl);
-        }
-      }
-      toggleBodyColorPrimary();  
-      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-      tabsets.forEach(function(tabset) {
-        const tabby = new Tabby('#' + tabset.id);
-      });
-      const isCodeAnnotation = (el) => {
-        for (const clz of el.classList) {
-          if (clz.startsWith('code-annotation-')) {                     
-            return true;
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
           }
+          return false;
         }
-        return false;
-      }
-      const onCopySuccess = function(e) {
-        // button target
-        const button = e.trigger;
-        // don't keep focus
-        button.blur();
-        // flash "checked"
-        button.classList.add('code-copy-button-checked');
-        var currentTitle = button.getAttribute("title");
-        button.setAttribute("title", "Copied!");
-        let tooltip;
-        if (window.bootstrap) {
-          button.setAttribute("data-bs-toggle", "tooltip");
-          button.setAttribute("data-bs-placement", "left");
-          button.setAttribute("data-bs-title", "Copied!");
-          tooltip = new bootstrap.Tooltip(button, 
-            { trigger: "manual", 
-              customClass: "code-copy-button-tooltip",
-              offset: [0, -8]});
-          tooltip.show();    
-        }
-        setTimeout(function() {
-          if (tooltip) {
-            tooltip.hide();
-            button.removeAttribute("data-bs-title");
-            button.removeAttribute("data-bs-toggle");
-            button.removeAttribute("data-bs-placement");
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
           }
-          button.setAttribute("title", currentTitle);
-          button.classList.remove('code-copy-button-checked');
-        }, 1000);
-        // clear code selection
-        e.clearSelection();
-      }
-      const getTextToCopy = function(trigger) {
-          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-      }
-      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-        text: getTextToCopy
-      });
-      clipboard.on('success', onCopySuccess);
-      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-          text: getTextToCopy,
-          container: window.document.getElementById('quarto-embedded-source-code-modal')
-        });
-        clipboardModal.on('success', onCopySuccess);
-      }
-        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-        var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp('/' + window.location.host + '/');
-        var isInternal = (href) => {
-            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
-        // Inspect non-navigation links and adorn them if external
-     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-        for (var i=0; i<links.length; i++) {
-          const link = links[i];
-          if (!isInternal(link.href)) {
-            // undo the damage that might have been done by quarto-nav.js in the case of
-            // links that we want to consider external
-            if (link.dataset.originalHref !== undefined) {
-              link.href = link.dataset.originalHref;
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
             }
           }
-        }
-      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-        const config = {
-          allowHTML: true,
-          maxWidth: 500,
-          delay: 100,
-          arrow: false,
-          appendTo: function(el) {
-              return el.closest('section.slide') || el.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'light-border',
-          placement: 'bottom-start',
-        };
-        if (contentFn) {
-          config.content = contentFn;
-        }
-        if (onTriggerFn) {
-          config.onTrigger = onTriggerFn;
-        }
-        if (onUntriggerFn) {
-          config.onUntrigger = onUntriggerFn;
-        }
-          config['offset'] = [0,0];
-          config['maxWidth'] = 700;
-        window.tippy(el, config); 
-      }
-      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-      for (var i=0; i<noterefs.length; i++) {
-        const ref = noterefs[i];
-        tippyHover(ref, function() {
-          // use id or data attribute instead here
-          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-          try { href = new URL(href).hash; } catch {}
-          const id = href.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note) {
-            return note.innerHTML;
-          } else {
-            return "";
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
           }
-        });
-      }
-      const findCites = (el) => {
-        const parentEl = el.parentElement;
-        if (parentEl) {
-          const cites = parentEl.dataset.cites;
-          if (cites) {
-            return {
-              el,
-              cites: cites.split(' ')
-            };
-          } else {
-            return findCites(el.parentElement)
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
           }
-        } else {
-          return undefined;
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
         }
-      };
-      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-      for (var i=0; i<bibliorefs.length; i++) {
-        const ref = bibliorefs[i];
-        const citeInfo = findCites(ref);
-        if (citeInfo) {
-          tippyHover(citeInfo.el, function() {
-            var popup = window.document.createElement('div');
-            citeInfo.cites.forEach(function(cite) {
-              var citeDiv = window.document.createElement('div');
-              citeDiv.classList.add('hanging-indent');
-              citeDiv.classList.add('csl-entry');
-              var biblioDiv = window.document.getElementById('ref-' + cite);
-              if (biblioDiv) {
-                citeDiv.innerHTML = biblioDiv.innerHTML;
-              }
-              popup.appendChild(citeDiv);
-            });
-            return popup.innerHTML;
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
           });
         }
-      }
-    });
-    </script>
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
     
 
 </body></html>

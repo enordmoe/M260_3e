@@ -7,6 +7,24 @@ format:
     theme: default
     reveal-options:
       slideNumber: true
+    include-in-header:
+      text: |
+        <style>
+        .reveal .ws   { height: 2.5em; }
+        .reveal .ws-l { height: 5em; }
+        /* typeable answer boxes (contenteditable): same minimum footprint as .ws / .ws-l, grow if you type more */
+        .reveal .ws.ed, .reveal .ws-l.ed { height: auto; text-align: left; font-size: 0.9em;
+          color: #1a3a8a; outline: none; }
+        .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws-l.ed { min-height: 5em; }
+        .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { outline: 2px dashed #EA6820; outline-offset: 2px; }
+        .reveal table.fillin { border-collapse: collapse; margin: 0.4em 0 0.8em 0; }
+        .reveal table.fillin th, .reveal table.fillin td {
+          border: 1px solid #888 !important; text-align: center; vertical-align: middle;
+          padding: 0.2em 0.5em; width: 5.5em; height: 2.4em; }
+        .reveal table.fillin .lab { width: auto; font-weight: bold; }
+        .reveal .src { font-size: 0.55em; color: #666; margin-top: 0.3em; }
+        </style>
 title-slide-attributes:
   data-background-color: "#EA6820"
 editor: visual
@@ -22,118 +40,212 @@ library(Lock5Data)
 library(nycflights13)
 ```
 
-## Outline
+## Warm-up: Patients in an ICU {.smaller}
 
--   Data
--   Cases and variables
--   Categorical and quantitative variables
--   Explanatory and response variables
+Data on patients admitted to an intensive care unit (ICU):
 
-## Data
+::: {style="font-size: 0.8em;"}
+```{r, echo=FALSE}
+knitr::kable(head(ICUAdmissions[, c("ID", "Age", "Sex", "Infection",
+                                     "Systolic", "HeartRate", "Status")], 4))
+```
+:::
 
--   Data are measurements taken on a set of individual units
+::: src
+Sex: 0 = male, 1 = female; Infection: 0 = no, 1 = yes; Status: 0 = lived, 1 = died. Source: Lock5Data `ICUAdmissions` (200 ICU patients).
+:::
 
--   Data is typically stored and presented in a *dataset*, comprised of variables measured on cases
+**Turn and talk (60 sec)**
+
+1.  What does one row of this table describe?
+2.  Which columns would it make sense to *average*? Which could you only *count*?
+3.  If doctors wanted to predict whether a patient survives (`Status`), which column might help?
+
+::: notes
+Purpose: let students find cases, variables, the categorical/quantitative split, and explanatory/response before they get the vocabulary.
+
+1.  One row = one patient (a case). Each column is a variable.
+2.  Average: Age, Systolic (blood pressure), HeartRate. Count only: Sex, Infection, Status, even though they are stored as 0/1. ID is a label, not a quantity. This sets up the "numbers that aren't quantities" slide later.
+3.  Age, Infection, Systolic, etc. could help predict Status. That is explanatory vs. response, which comes at the end of the day.
+
+Come back to this slide on the definitions slides: "patients were our cases."
+:::
+
+## Data, Cases, and Variables
+
+- Data are measurements taken on a set of individual units
+
+- Data is typically stored and presented in a *dataset*, comprised of variables measured on cases
+
+  - The [cases]{style="color:red;"} (or *units*) are the people or objects we collect information about: the **rows**.
+  - A [variable]{style="color:red;"} is any characteristic recorded for each case: the **columns**.
+
+- A [categorical]{style="color:red;"} variable puts each case into one of several groups. A [quantitative]{style="color:red;"} variable records a numerical quantity; adding and averaging make sense.
+
+::: notes
+Point back to the warm-up: patients = cases; Age, Sex, ... = variables. Sex, Infection, Status are categorical even though coded 0/1.
+:::
 
 ## The Data Family Tree
 
 ![Diagram of the Data Family Tree](figs/data_family_tree.png)
 
-# Cautions in Research
+## Numbers That Aren't Quantities
 
-## The Challenge of Categorization
+- A number in a dataset is not automatically quantitative. Ask: **does averaging it make sense?**
 
--   **Race and Categorization in Research**
-    -   To understand systemic racism, we categorize people by race, even though race is a social construct.
-        -   We use statistics to measure the impacts of systemic racism within these socially constructed categories.
-    -   In studying health risks, we categorize by biological traits that may correlate with racial groups, helping to identify disease risk factors.
+  - ID numbers, flight numbers, ZIP codes: categorical labels
+  - 0/1 codes (like `Sex`, `Infection`, `Status` in the ICU data): categorical
 
-## Gender and Discrimination
+- **Careful**: Dates need to be handled with care and are not typical quantitative variables. Context is everything!
 
--   **The [Gender Unicorn](https://www.transhealthsa.com/wp-content/uploads/2017/05/The-Gender-Unicorn.pdf)** ![](images/clipboard-1506884744.png){.absolute top="0" right="0" width="100"}
+::: notes
+Dates: month and day can be treated as quantitative (days since Jan 1, a trend over the year) or as categories (month as a season or group). It depends on the question.
+:::
 
-    -   To measure salary discrimination, we classify individuals by sex/gender.
-        -   How do we accurately measure salary discrimination across diverse gender identities?
-    -   We consider biological characteristics to estimate the risk of sex-linked medical conditions.
+## Example 1: 2025 Hollywood Movies {.smaller}
 
-## Ethical and Methodological Implications
+The top 7 movies of 2025 by domestic opening weekend gross. RottenTomatoes = critics' score (0–100), Budget and OpeningWeekend in millions of dollars.
 
--   While categorizing people can help us measure important effects, it also risks oversimplification and reinforcing stereotypes.
--   How can researchers balance the need for categorization with the complexities of individual identities?
+::: {style="font-size: 0.8em;"}
+| Movie | LeadStudio | RottenTomatoes | Genre | Budget | OpeningWeekend |
+|----|----|:--:|----|:--:|:--:|
+| A Minecraft Movie | Warner Bros. / Legendary | 47 | Adventure / Comedy | 150 | 162.8 |
+| Wicked: For Good | Universal Pictures | 66 | Musical / Fantasy | 150 | 147.0 |
+| Lilo & Stitch | Walt Disney Pictures | 73 | Family / Sci-Fi | 100 | 146.0 |
+| Superman | Warner Bros. Pictures | 83 | Action / Adventure | 225 | 125.0 |
+| Fantastic Four: First Steps | Marvel Studios / Disney | 86 | Action / Sci-Fi | 200 | 117.6 |
+| Zootopia 2 | Walt Disney Animation | 92 | Animation / Comedy | 150 | 100.3 |
+| Jurassic World Rebirth | Universal Pictures | 50 | Action / Sci-Fi | 225 | 92.0 |
+:::
 
-# Sample Data Sets
+::: src
+Data: The Numbers (Fri–Sun opening weekend gross; reported production budget); Rotten Tomatoes critics' score as of Dec. 2026.
+:::
 
-## The American Community Survey {.smaller}
+a)  What are the cases in this dataset?
 
-```{r, echo=FALSE, out.width="90%"}
-knitr::include_graphics("figs/ACS_data.png")
-```
+::: ws
+:::
 
--   Rows are cases
--   Columns are variables
+::: notes
+a)  Cases: the movies (the top-7 2025 movies by domestic opening weekend).
 
-## COVID-19 Data by County
+Zootopia 2 and Jurassic World Rebirth opened on a Wednesday; their OpeningWeekend values are the Friday–Sunday gross of opening week.
+:::
 
-![](figs/covid-19_mich_data.png)
+## Example 1 (continued) {.smaller}
 
-## Flights Data {.smaller}
+Recall: the cases are 7 movies. Variables: LeadStudio, RottenTomatoes (critics' score, 0–100), Genre, Budget (\$M), OpeningWeekend (\$M).
 
-Source: [US Bureau of Transportation Statistics](https://www.transtats.bts.gov/ONTIME/Index.aspx)
+b)  Identify each variable as quantitative or categorical:
 
-```{r, echo=FALSE}
-library(nycflights13)
-knitr::kable(head(sample(flights[,c("flight","tailnum","origin","month","day","distance","air_time")],orig.ids=FALSE)))
-```
+| Variable        | LeadStudio | RottenTomatoes | Genre | Budget | OpeningWeekend |
+|-----------------|------------|----------------|-------|--------|----------------|
+| Cat. or Quant.? |            |                |       |        |                |
 
-. . .
+c)  Name a question we might ask about this dataset that is about:
 
-Categorical - tailnum, origin, flight
+A single variable:
 
-Quantitative - distance, air_time, month, day
+::: {.ws .ed contenteditable="true"}
+:::
 
-. . .
+A relationship between two of the variables:
 
-**Careful**: Dates need to be handled with care and are not typical quantitative variables. Context is everything!
+::: {.ws .ed contenteditable="true"}
+:::
 
-## Flights Data Sets: Part 2 {.smaller}
+::: notes
+b)  LeadStudio: categorical. RottenTomatoes: quantitative. Genre: categorical. Budget: quantitative. OpeningWeekend: quantitative. Movie (title) is an identifier for each case.
 
-```{r, echo=FALSE}
-library(nycflights13)
-knitr::kable(head(airports), digits = 2)
-```
+c)  Sample answers:
 
-# Explanatory and Response Variables
+- Single variable: What is the average budget of these movies? What proportion are Action films? How spread out are the critics' scores?
+- Relationship: Do movies with higher budgets have bigger opening weekends? Do critics' scores differ by genre? Is the critics' score related to opening weekend gross? (Here, not much: Minecraft had the lowest score and the biggest opening.)
+:::
 
-## Definitions
+## Categorizing People: A Caution {.smaller}
+
+- To understand systemic racism, we categorize people by race, even though race is a social construct.
+- To measure salary discrimination, we classify by sex/gender. How do we measure it across diverse gender identities? ([Gender Unicorn](https://www.transhealthsa.com/wp-content/uploads/2017/05/The-Gender-Unicorn.pdf))
+- In health research, biological traits help estimate the risk of sex-linked conditions.
+- Categorizing helps us measure important effects, but risks oversimplification and reinforcing stereotypes.
+
+**Turn and talk (60 sec):** The ICU data coded `Sex` as 0 or 1. Who might not fit these two categories? What would a researcher gain, and what would they lose, by adding more categories?
+
+::: notes
+Who might not fit: intersex patients; nonbinary or transgender patients, depending on whether the record means sex or gender identity (the dataset doesn't say which, which is itself a point worth making).
+
+Gain from more categories: a more accurate description of people; groups that were hidden become visible and can be studied.
+
+Lose: each group gets smaller, so comparisons are less precise and you need more data; categories with very few cases may be hard to report without identifying individuals; results are harder to compare with older studies that used two categories.
+
+Takeaway: every coding choice is a tradeoff, and the categories a study chooses shape what it can find. Foreshadows sample size and precision later in the course.
+:::
+
+## Explanatory and Response Variables
 
 If we are using one variable to help us understand or predict values of another variable, we call the former the [explanatory]{style="color:red;"} variable and the latter the [response]{style="color:red;"} variable.
 
-## Explanatory and Reponse Variables: Example 1
+::: notes
+Back to the warm-up: Age, Infection, etc. (explanatory) might help predict Status (response).
+:::
 
-Question: Does meditation help reduce stress?
+## Example 2: Music and Recall {.smaller}
 
-![](https://media.npr.org/assets/img/2014/01/07/mindfulness_wide-b20c3525971d5796eba9ad993463fffe8faf2bcb-s1500-c85.jpg)
+Does listening to music while studying affect how well students remember material (compared to studying in silence)?
 
-Source: [NPR](https://www.npr.org/sections/health-shots/2014/01/07/260470831/mindfulness-meditation-can-help-relieve-anxiety-and-depression)
+a)  What are the cases?
 
-## Explanatory and Reponse Variables: Example 2
+::: ws
+:::
 
-Question: Is coffee helpful for people with depression?
+b)  What are the variables, and is each categorical or quantitative?
 
-. . .
+|     | Variable | Cat. or Quant.? |
+|-----|----------|-----------------|
+| 1   |          |                 |
+| 2   |          |                 |
 
-![](figs/coffee_article.png)
+c)  Which variable is explanatory? Which is the response?
 
-Source: [NBC Health News](https://www.nbcnews.com/health/health-news/coffee-can-cut-depression-risk-women-flna1c9453823)
+::: ws
+:::
 
-## Data is Everywhere!
+::: notes
+a)  Cases: the students in the study.
 
-Examples
+b)  Study condition (music or silence): categorical. Recall (score on a memory test): quantitative.
 
--   [US News and World Report National University Rankings](https://www.usnews.com/best-colleges/rankings/national-liberal-arts-colleges)
+c)  Explanatory: study condition. Response: recall score.
 
-    -   [No place like home](https://www.usnews.com/best-colleges/kalamazoo-college-2275)
+Tip: the response is the outcome we care about; the explanatory variable is what we think might affect it.
+:::
 
--   [US Government's Open Data](http://www.data.gov/)
+## Quick Self-Quiz: Explanatory and Response {.smaller}
 
--   [CDC COVID Data Tracker](https://www.cdc.gov/covid-data-tracker/#cases/)
+In each situation, give the explanatory variable and the response variable.
+
+|   | Explanatory | Response |
+|----|----|----|
+| a\) Does yoga help reduce stress? |  |  |
+| b\) Does coffee lower the risk of depression? |  |  |
+| c\) Is hyperactivity in children affected by sugar consumption? |  |  |
+
+::: notes
+a)  Explanatory: yoga (yes/no or amount). Response: stress level.
+
+b)  Explanatory: coffee consumption (cups per day). Response: depression (diagnosed or not). From a Nurses' Health Study analysis (NBC News, 2011): observational, so coffee drinkers may differ in other ways (overall health, sleep).
+
+c)  Explanatory: sugar consumption. Response: hyperactivity. If students ask: double-blind experiments generally find no effect of sugar on children's behavior (e.g., Wolraich et al., JAMA 1995 meta-analysis); parents' expectations seem to drive what they see. Good lead-in to Sec 1.2–1.3.
+:::
+
+## Wrapping Up
+
+::: incremental
+- A dataset records **variables** (columns) for each **case** (row).
+- **Categorical** variables sort cases into groups; **quantitative** variables record numbers where averaging makes sense.
+- IDs, ZIP codes, and 0/1 codes are categorical; dates depend on context.
+- The **explanatory** variable is used to understand or predict the **response** variable.
+:::
